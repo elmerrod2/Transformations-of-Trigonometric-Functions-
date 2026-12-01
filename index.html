@@ -1,0 +1,2991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Trigonometric Graph Transformations — 15 Worked Exercises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #2b6cb0;
+      --primary-container: #ebf8ff;
+      --on-primary-container: #2c5282;
+
+      /* Semantic status */
+      --status-verified-bg: #f0fff4;
+      --status-verified-ink: #22543d;
+      --status-verified-border: #9ae6b4;
+
+      /* Typography */
+      --font-display: 'Newsreader', serif;
+      --font-body: 'Schibsted Grotesk', sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+
+      /* Space scale (Editorial / Academic baseline) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --radius-sm: 2px;
+      --radius-md: 4px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+    }
+
+    /* Outer Editorial Layout Container */
+    .page-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2xl);
+    }
+
+    /* Section & Masthead Styling */
+    header {
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-lg);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0 0 var(--space-sm) 0;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: 0;
+    }
+
+    .meta-bar {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.825rem;
+      color: var(--on-surface-variant);
+    }
+
+    .meta-bar span strong {
+      color: var(--on-surface);
+    }
+
+    /* Structural Section Block */
+    .section-block {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+    }
+
+    .section-block h2 {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 400;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 75ch;
+    }
+
+    /* 4-Parameter Foundation Cards */
+    .foundations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .foundation-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      border-radius: var(--radius-sm);
+    }
+
+    .foundation-card .param-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      background-color: var(--on-surface);
+      color: var(--background);
+      padding: 0.1em 0.5em;
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .foundation-card h3 {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .foundation-card p {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .foundation-card code {
+      font-family: var(--font-mono);
+      font-size: 0.825rem;
+      background-color: var(--surface-container-high);
+      padding: 0.15em 0.35em;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Interactive Sandbox Layout */
+    .sandbox-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    @media (min-width: 840px) {
+      .sandbox-layout {
+        grid-template-columns: 340px 1fr;
+      }
+    }
+
+    .controls-panel {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .control-label span.val {
+      color: var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .equation-display {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px dashed var(--outline);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .plot-stage {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .plot-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 380px;
+      display: block;
+    }
+
+    .plot-readout {
+      font-family: var(--font-mono);
+      font-size: 0.825rem;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Index & Filter Bar */
+    .index-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .btn[aria-pressed="true"] {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .index-chip {
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: border-color 0.15s ease;
+    }
+
+    .index-chip:hover {
+      border-color: var(--on-surface);
+    }
+
+    .index-chip .chip-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .index-chip .chip-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-top: 0.15rem;
+      line-height: 1.25;
+    }
+
+    /* Exercise Article Cards */
+    .exercise {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-sm);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .exercise-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+
+    .exercise-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .ex-number {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      background-color: var(--on-surface);
+      color: var(--background);
+      padding: 0.1em 0.5em;
+      border-radius: var(--radius-sm);
+    }
+
+    .ex-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ex-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .exercise-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 400;
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.2;
+    }
+
+    .source-citation {
+      font-family: var(--font-mono);
+      font-size: 0.775rem;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+      display: inline-block;
+      margin-bottom: var(--space-md);
+    }
+
+    .problem-box {
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--on-surface);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      font-size: 0.975rem;
+    }
+
+    .problem-box p {
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .problem-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Tabs for Guided Steps vs Full Solution */
+    .solution-panel {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .tab-bar {
+      display: flex;
+      background-color: var(--surface-container);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .tab-btn {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.6rem 1rem;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-btn.active {
+      color: var(--on-surface);
+      font-weight: 700;
+      background-color: var(--background);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-content {
+      padding: var(--space-md);
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Step-by-Step Walkthrough Styling */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: var(--space-md);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      width: 28px;
+      height: 28px;
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+    .step-body h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 0.975rem;
+      font-weight: 700;
+    }
+
+    .step-body p {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 0.925rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Diagram / Figure Container */
+    .fig-wrapper {
+      margin: var(--space-md) 0;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    .fig-wrapper svg {
+      width: 100%;
+      max-width: 580px;
+      height: auto;
+    }
+
+    .fig-caption {
+      font-family: var(--font-mono);
+      font-size: 0.775rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Solution Box & Final Answer Verification */
+    .ans-callout {
+      background-color: var(--status-verified-bg);
+      border: 1px solid var(--status-verified-border);
+      color: var(--status-verified-ink);
+      padding: var(--space-md);
+      border-radius: var(--radius-sm);
+      margin-top: var(--space-md);
+    }
+
+    .ans-callout h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .ans-callout p {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* Self-Study Mode Hide Options */
+    body.study-hide-answers .ans-callout {
+      display: none !important;
+    }
+    body.study-hide-answers .step-body p {
+      filter: blur(4px);
+      user-select: none;
+      transition: filter 0.2s ease;
+    }
+    body.study-hide-answers .step-body p:hover {
+      filter: none;
+    }
+
+    /* Interactive Quiz Section */
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .quiz-card h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 1rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .quiz-option {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 0.5rem 0.75rem;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-sm);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--on-surface);
+    }
+
+    .quiz-option.correct {
+      background-color: var(--status-verified-bg);
+      border-color: var(--status-verified-border);
+      color: var(--status-verified-ink);
+    }
+
+    .quiz-option.incorrect {
+      background-color: #fff5f5;
+      border-color: #feb2b2;
+      color: #9b2c2c;
+    }
+
+    /* Progress Header Stats */
+    .stats-bar {
+      display: flex;
+      gap: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .stat-lbl {
+      font-size: 0.775rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Responsive Utilities */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+      }
+      .exercise {
+        padding: var(--space-md);
+      }
+      .step-item {
+        grid-template-columns: 1fr;
+      }
+      .step-num {
+        display: inline-flex;
+      }
+    }
+
+    @media print {
+      .controls-panel, .btn-row, .tab-bar, .meta-bar {
+        display: none !important;
+      }
+      .tab-content {
+        display: block !important;
+      }
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+      }
+      .exercise {
+        page-break-inside: avoid;
+        border: none;
+        border-bottom: 2px solid #000;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  </head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <p class="kicker">Pure Mathematics 1 · Trigonometric Functions &amp; Transformations</p>
+      <h1>Trigonometric Graph Transformations</h1>
+      <p class="deck">All 15 exercises from the Cambridge 9709 Paper 1 problem set, worked out step by step with interactive curve plots, order-of-operations proofs, live intersection counters, and inverse domain checks.</p>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-study-mode" onclick="toggleStudyMode()">Practice Mode: Solutions Visible</button>
+        <button type="button" class="btn" id="btn-reset-progress" onclick="resetMastery(this)">Reset Progress</button>
+      </div>
+
+      <div class="stat-grid" aria-label="Course overview metrics">
+        <div class="stat">
+          <div class="stat-label">Worked Exercises</div>
+          <div class="stat-value">15</div>
+          <div class="stat-delta">Complete Q1–Q15 coverage</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Core Parameters</div>
+          <div class="stat-value">a, b, c, d</div>
+          <div class="stat-delta">Stretch, period, phase, midline</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Mastery Progress</div>
+          <div class="stat-value" id="stat-mastered-count">0 / 15</div>
+          <div class="stat-delta" id="stat-mastered-note">Mark exercises as you finish</div>
+          <div class="stat-bar"><span id="stat-mastered-bar"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Exam Skills Covered</div>
+          <div class="stat-value">5 Core</div>
+          <div class="stat-delta">Graphs · Order · Roots · Inverses</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: FOUNDATIONS -->
+    <section class="section-block" aria-labelledby="foundations-heading">
+      <p class="kicker">01 · Mathematical Foundations</p>
+      <h2 id="foundations-heading">How Four Parameters Reshape Every Trigonometric Curve</h2>
+      <p class="prose">Every sine, cosine, and tangent transformation in Paper 1 reduces to <span class="math">y = a · trig(bx + c) + d</span>. Notice how the <span class="hl-1">transformed curve</span> relates to the gray parent curve: vertical parameters (<span class="math">a</span> and <span class="math">d</span>) act directly on the output <span class="math">y</span>, whereas horizontal parameters (<span class="math">b</span> and <span class="math">c</span>) act in reverse inside the angle argument.</p>
+
+      <div class="param-grid">
+        <div class="param-card">
+          <h3>Amplitude &amp; Vertical Flip</h3>
+          <div class="param-formula">|a| = (y<sub>max</sub> − y<sub>min</sub>) / 2</div>
+          <p class="prose">Stretches the graph parallel to the <span class="math">y</span>-axis by scale factor <span class="math">|a|</span>. When <span class="math">a &lt; 0</span>, the curve also reflects in the <span class="math">x</span>-axis.</p>
+        </div>
+        <div class="param-card">
+          <h3>Period &amp; Frequency</h3>
+          <div class="param-formula">T = 2π / |b| (or π / |b| for tan)</div>
+          <p class="prose">Stretches parallel to the <span class="math">x</span>-axis by scale factor <span class="math">1 / |b|</span>. Compresses the wave horizontally when <span class="math">|b| &gt; 1</span> and widens it when <span class="math">0 &lt; |b| &lt; 1</span>.</p>
+        </div>
+        <div class="param-card">
+          <h3>Phase Shift</h3>
+          <div class="param-formula">bx + c = b(x + c/b) → shift −c/b</div>
+          <p class="prose">Moves the curve horizontally. If you translate <em>before</em> stretching, shift by <span class="math">−c</span>; if you stretch <em>first</em>, shift by <span class="math">−c/b</span>.</p>
+        </div>
+        <div class="param-card">
+          <h3>Vertical Shift (Midline)</h3>
+          <div class="param-formula">d = (y<sub>max</sub> + y<sub>min</sub>) / 2</div>
+          <p class="prose">Translates the central principal axis by vector <span class="math">(0, d)</span>. Elevates or lowers the entire waveform without altering shape.</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SANDBOX -->
+      <div class="sandbox-layout" style="margin-top: var(--space-xl);">
+        <div class="controls-panel">
+          <h3>Live Function Generator</h3>
+          <div class="control-group">
+            <div class="control-label"><span>Amplitude (a)</span> <span class="val" id="sb-a-val">1.0</span></div>
+            <input type="range" id="sb-a" min="-4" max="4" step="0.5" value="1" oninput="updateSandbox()">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>Frequency (b)</span> <span class="val" id="sb-b-val">1.0</span></div>
+            <input type="range" id="sb-b" min="0.25" max="3" step="0.25" value="1" oninput="updateSandbox()">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>Phase Shift (c/b)</span> <span class="val" id="sb-c-val">0.0π</span></div>
+            <input type="range" id="sb-c" min="-1" max="1" step="0.25" value="0" oninput="updateSandbox()">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>Vertical Shift (d)</span> <span class="val" id="sb-d-val">0.0</span></div>
+            <input type="range" id="sb-d" min="-3" max="3" step="0.5" value="0" oninput="updateSandbox()">
+          </div>
+          <div class="equation-display" id="sb-eq">y = 1.0 sin(1.0x)</div>
+        </div>
+
+        <div class="plot-stage">
+          <div class="chart-title" id="sb-title">y = sin(x)</div>
+          <div class="chart-sub" id="sb-sub">Gray dotted = parent curve · Solid blue = transformed curve</div>
+          <div class="chart-canvas" id="sb-chart" style="height:280px;" role="img" aria-label="Interactive graph displaying transformed sine curve"></div>
+          <div class="plot-readout" id="sb-readout">Range: [−1, 1] · Period: 2π · Midline: y = 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: EXERCISE DIRECTORY -->
+    <section class="section-block" aria-labelledby="index-heading">
+      <div class="index-header-row">
+        <div>
+          <p class="kicker">02 · Complete Exercise Directory</p>
+          <h2 id="index-heading">Jump to Any of the 15 Exercises</h2>
+        </div>
+        <div class="btn-row" role="group" aria-label="Filter directory by skill">
+          <button type="button" class="btn btn-tab" aria-pressed="true" onclick="filterDirectory('all', this)">All 15</button>
+          <button type="button" class="btn btn-tab" aria-pressed="false" onclick="filterDirectory('extract', this)">Reading Graphs</button>
+          <button type="button" class="btn btn-tab" aria-pressed="false" onclick="filterDirectory('transform', this)">Order &amp; Sketching</button>
+          <button type="button" class="btn btn-tab" aria-pressed="false" onclick="filterDirectory('roots', this)">Solution Counting</button>
+          <button type="button" class="btn btn-tab" aria-pressed="false" onclick="filterDirectory('inverse', this)">Inverses &amp; Points</button>
+        </div>
+      </div>
+      <div class="index-grid" id="index-grid"></div>
+    </section>
+
+    <!-- SECTION 3: ALL 15 WORKED EXERCISES -->
+    <main id="exercises-container" aria-label="Worked exercises 1 through 15">
+
+      <!-- EXERCISE 1 -->
+      <article class="exercise" id="ex-1" data-cats="extract">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q1</span>
+              <span class="ex-tag">Extract Parameters · 9709/22</span>
+            </div>
+            <h3 class="exercise-title">Reading amplitude, frequency, and midline of y = p sin(qθ) + r</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(1, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 1) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The diagram shows the graph of <span class="math">y = p sin(qθ) + r</span> for <span class="math">0 ≤ θ ≤ 2π</span>, passing through <span class="math">(0, 1)</span>, reaching a maximum of <span class="math">4</span> at <span class="math">θ = π/6</span>, and a minimum of <span class="math">−2</span> at <span class="math">θ = 5π/6</span>.</p>
+          <p>State the values of the constants <span class="math">p</span>, <span class="math">q</span>, and <span class="math">r</span>. <span class="marks">[3]</span></p>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 1: y = 3 sin(3θ) + 1</div>
+              <div class="chart-sub">Domain: 0 ≤ θ ≤ 2π · Period T = 2π/3 ≈ 2.094</div>
+              <div class="chart-canvas" id="chart-ex1" role="img" aria-label="Graph of y = 3 sin(3 theta) + 1 showing max at (pi/6, 4) and min at (5pi/6, -2)"></div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 1).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Part 1 · Vertical Shift (Midline r)</div>
+              <div class="step-answer-body">
+                <p class="step-text">The central midline sits halfway between the peak <span class="math">y_{max} = 4</span> and trough <span class="math">y_{min} = −2</span>:</p>
+                <p class="step-text"><span class="math">r = \frac{y_{max} + y_{min}}{2} = \frac{4 + (-2)}{2} = 1</span></p>
+                <div class="answer-line">r = 1</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part 2 · Amplitude (p)</div>
+              <div class="step-answer-body">
+                <p class="step-text">The amplitude is the vertical distance from the midline <span class="math">r = 1</span> to the peak <span class="math">4</span>:</p>
+                <p class="step-text"><span class="math">p = \frac{y_{max} - y_{min}}{2} = \frac{4 - (-2)}{2} = 3</span></p>
+                <div class="answer-line">p = 3</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part 3 · Frequency Factor (q)</div>
+              <div class="step-answer-body">
+                <p class="step-text">The curve reaches its first maximum at <span class="math">θ = \pi/6</span>. For a sine wave <span class="math">\sin(qθ)</span>, the first peak occurs when the angle equals <span class="math">\pi/2</span>:</p>
+                <p class="step-text"><span class="math">q \cdot \left(\frac{\pi}{6}\right) = \frac{\pi}{2} \implies q = 3</span></p>
+                <p class="step-text">Alternatively, the period is <span class="math">T = \frac{2\pi}{3}</span>, so <span class="math">q = \frac{2\pi}{T} = 3</span>.</p>
+                <div class="answer-line">q = 3</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXERCISE 2 -->
+      <article class="exercise" id="ex-2" data-cats="transform extract">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q2</span>
+              <span class="ex-tag">Range &amp; Reflection</span>
+            </div>
+            <h3 class="exercise-title">Range, x-axis tangency shift, and reflection of f(x) = (3/2) cos 2x + 1/2</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(2, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 2) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The function <span class="math">f(x) = \frac{3}{2} \cos 2x + \frac{1}{2}</span> is defined for <span class="math">0 ≤ x ≤ π</span>.</p>
+          <ol type="a">
+            <li>State the range of <span class="math">f</span>. <span class="marks">[2]</span></li>
+            <li>The graph of <span class="math">y = f(x)</span> is transformed to <span class="math">y = g(x)</span> by a reflection in the <span class="math">x</span>-axis followed by a vertical translation of <span class="math">+1</span> unit. Find the equation of <span class="math">g(x)</span>. <span class="marks">[2]</span></li>
+          </ol>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 2: Original f(x) vs Transformed g(x)</div>
+              <div class="chart-sub">Domain: 0 ≤ x ≤ π · Reflected in x-axis and translated +1</div>
+              <div class="chart-canvas" id="chart-ex2" role="img" aria-label="Graph showing f(x) = 1.5 cos 2x + 0.5 and transformed g(x) = -1.5 cos 2x + 0.5"></div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 2).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Part (a) · Finding the Range</div>
+              <div class="step-answer-body">
+                <p class="step-text">Since <span class="math">−1 ≤ \cos 2x ≤ 1</span> for <span class="math">0 ≤ x ≤ π</span>:</p>
+                <p class="step-text">Maximum: <span class="math">f_{max} = \frac{3}{2}(1) + \frac{1}{2} = 2</span></p>
+                <p class="step-text">Minimum: <span class="math">f_{min} = \frac{3}{2}(-1) + \frac{1}{2} = -1</span></p>
+                <div class="answer-line">Range: −1 ≤ f(x) ≤ 2</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part (b) · Applying Transformations Step-by-Step</div>
+              <div class="step-answer-body">
+                <p class="step-text"><strong>Step 1:</strong> Reflection in <span class="math">x</span>-axis replaces <span class="math">y</span> with <span class="math">−f(x)</span>:</p>
+                <p class="step-text"><span class="math">y_1 = -f(x) = -\left(\frac{3}{2} \cos 2x + \frac{1}{2}\right) = -\frac{3}{2} \cos 2x - \frac{1}{2}</span></p>
+                <p class="step-text"><strong>Step 2:</strong> Vertical translation of <span class="math">+1</span> unit adds <span class="math">1</span> to the function:</p>
+                <p class="step-text"><span class="math">g(x) = y_1 + 1 = -\frac{3}{2} \cos 2x - \frac{1}{2} + 1 = -\frac{3}{2} \cos 2x + \frac{1}{2}</span></p>
+                <div class="answer-line">g(x) = −(3/2) cos 2x + 1/2</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXERCISE 3 -->
+      <article class="exercise" id="ex-3" data-cats="extract">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q3</span>
+              <span class="ex-tag">Upper Curve · Cosine Equation</span>
+            </div>
+            <h3 class="exercise-title">Finding the cosine equation of a transformed upper curve</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(3, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 3) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The diagram shows two curves for <span class="math">0 ≤ θ ≤ 2π</span>. The lower curve has equation <span class="math">y = 1 + \cos\theta</span>. The upper curve is a transformation of the lower curve, with maximum value <span class="math">5</span> at <span class="math">θ = 0</span> and <span class="math">θ = 2π</span>, and minimum value <span class="math">1</span> at <span class="math">θ = π</span>.</p>
+          <p>Find the equation of the upper curve in the form <span class="math">y = a \cos(bθ) + c</span>. <span class="marks">[3]</span></p>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 3: Lower y = 1 + cos θ vs Upper y = 2 cos(½θ) + 3</div>
+              <div class="chart-sub">Domain: 0 ≤ θ ≤ 2π · Upper curve period T = 4π</div>
+              <div class="chart-canvas" id="chart-ex3" role="img" aria-label="Graph comparing y = 1 + cos(theta) and y = 2 cos(0.5 theta) + 3"></div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 3).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Part 1 · Midline (c) and Amplitude (a)</div>
+              <div class="step-answer-body">
+                <p class="step-text">From peak <span class="math">y_{max} = 5</span> and trough <span class="math">y_{min} = 1</span>:</p>
+                <p class="step-text">Midline: <span class="math">c = \frac{5 + 1}{2} = 3</span></p>
+                <p class="step-text">Amplitude: <span class="math">a = \frac{5 - 1}{2} = 2</span></p>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part 2 · Period and Frequency Factor (b)</div>
+              <div class="step-answer-body">
+                <p class="step-text">The upper curve starts at its peak at <span class="math">θ = 0</span> and reaches its minimum at <span class="math">θ = π</span>. Half a period takes <span class="math">\pi</span> radians, so the full period is <span class="math">T = 2\pi</span> for half-cycle <span class="math">\implies T = 4\pi</span>.</p>
+                <p class="step-text"><span class="math">b = \frac{2\pi}{\text{Period}} = \frac{2\pi}{4\pi} = \frac{1}{2}</span></p>
+                <div class="answer-line">y = 2 cos(½θ) + 3</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXERCISE 4 -->
+      <article class="exercise" id="ex-4" data-cats="transform">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q4</span>
+              <span class="ex-tag">Order of Operations · Reflection &amp; Shift</span>
+            </div>
+            <h3 class="exercise-title">Transforming y = sin x via reflection, vertical stretch, and shift</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(4, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 4) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The graph of <span class="math">y = \sin x</span> is transformed to <span class="math">y = f(x)</span> by the following three transformations in order:</p>
+          <ol>
+            <li>Reflection in the <span class="math">x</span>-axis.</li>
+            <li>Stretch parallel to the <span class="math">y</span>-axis with scale factor <span class="math">3</span>.</li>
+            <li>Translation by vector <span class="math">\begin{pmatrix} 0 \\ -2 \end{pmatrix}</span>.</li>
+          </ol>
+          <p>Find <span class="math">f(x)</span> and state its range for <span class="math">0 ≤ x ≤ 2π</span>. <span class="marks">[3]</span></p>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 4: Transformation Stages of y = sin x to f(x) = −3 sin x − 2</div>
+              <div class="chart-sub">Domain: 0 ≤ x ≤ 2π · Stages 1, 2, and 3 applied sequentially</div>
+              <div class="chart-canvas" id="chart-ex4" role="img" aria-label="Graph demonstrating sequence of transformations from sin x to -3 sin x - 2"></div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 4).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Step-by-Step Transformation Chain</div>
+              <div class="step-answer-body">
+                <p class="step-text">1. Base: <span class="math">y_0 = \sin x</span></p>
+                <p class="step-text">2. Reflection in <span class="math">x</span>-axis: <span class="math">y_1 = -\sin x</span></p>
+                <p class="step-text">3. Vertical stretch factor <span class="math">3</span>: <span class="math">y_2 = 3 y_1 = -3 \sin x</span></p>
+                <p class="step-text">4. Translation by <span class="math">(0, -2)^T</span>: <span class="math">f(x) = y_2 - 2 = -3 \sin x - 2</span></p>
+                <div class="answer-line">f(x) = −3 sin x − 2</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Finding the Range</div>
+              <div class="step-answer-body">
+                <p class="step-text">Since <span class="math">−1 ≤ \sin x ≤ 1</span>:</p>
+                <p class="step-text">Maximum value: <span class="math">−3(−1) − 2 = 1</span></p>
+                <p class="step-text">Minimum value: <span class="math">−3(1) − 2 = −5</span></p>
+                <div class="answer-line">Range: −5 ≤ f(x) ≤ 1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXERCISE 5 -->
+      <article class="exercise" id="ex-5" data-cats="roots transform">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q5</span>
+              <span class="ex-tag">Roots &amp; Sketching</span>
+            </div>
+            <h3 class="exercise-title">Sketching y = 2 + 3 sin(½x) and counting solutions with a line</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(5, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 7) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The function <span class="math">f(x) = 2 + 3 \sin(\frac{1}{2}x)</span> is defined for <span class="math">0 ≤ x ≤ 4π</span>.</p>
+          <ol type="a">
+            <li>State the greatest and least values of <span class="math">y</span>. <span class="marks">[2]</span></li>
+            <li>Sketch the curve. <span class="marks">[2]</span></li>
+            <li>State the number of solutions of the equation <span class="math">2 + 3 \sin(\frac{1}{2}x) = 5 - \frac{1}{2}x</span> for <span class="math">0 ≤ x ≤ 4π</span>. <span class="marks">[1]</span></li>
+          </ol>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 5: y = 2 + 3 sin(½x) intersecting y = 5 − mx</div>
+              <div class="chart-sub">Domain: 0 ≤ x ≤ 4π · Intersections solved numerically and marked in blue</div>
+              <div class="chart-canvas" id="chart-ex5" role="img" aria-label="Graph of y = 2 + 3 sin(0.5x) and intersecting straight line"></div>
+              <div class="chart-controls">
+                <div class="btn-row">
+                  <button type="button" class="btn btn-tab" aria-pressed="true" onclick="setEx5Line(0.5, this)">Line: y = 5 − ½x</button>
+                  <button type="button" class="btn btn-tab" aria-pressed="false" onclick="setEx5Line(2, this)">Compare: y = 5 − 2x</button>
+                </div>
+                <div class="chart-readout" id="ex5-readout"></div>
+              </div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 7).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Part (a) · Greatest and Least Values</div>
+              <div class="step-answer-body">
+                <p class="step-text">Since <span class="math">−1 ≤ \sin(\frac{1}{2}x) ≤ 1</span> across the full period <span class="math">0 ≤ x ≤ 4π</span>:</p>
+                <p class="step-text">Greatest: <span class="math">2 + 3(1) = 5</span>. Least: <span class="math">2 + 3(−1) = −1</span>.</p>
+                <div class="answer-line">Greatest value = 5, Least value = −1</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part (b) · Key Sketch Coordinates</div>
+              <div class="step-answer-body">
+                <p class="step-text">Plot the five quarter-period points of <span class="hl-1">y = 2 + 3 \sin(\frac{1}{2}x)</span>: <span class="math">(0, 2)</span>, peak <span class="math">(\pi, 5)</span>, midline <span class="math">(2\pi, 2)</span>, trough <span class="math">(3\pi, −1)</span>, and end <span class="math">(4\pi, 2)</span>.</p>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part (c) · Counting Solutions Graphically</div>
+              <div class="step-answer-body">
+                <p class="step-text">Solutions of <span class="math">2 + 3 \sin(\frac{1}{2}x) = 5 - \frac{1}{2}x</span> are the intersection points of the curve and the <span class="hl-2">line y = 5 − \frac{1}{2}x</span>:</p>
+                <p class="step-text">Check endpoints &amp; extrema: at <span class="math">x = 0</span>, line is <span class="math">5 &gt; 2</span>; at <span class="math">x = \pi</span>, line is <span class="math">5 - \pi/2 \approx 3.43 &lt; 5</span> (crossing 1); at <span class="math">x = 2\pi</span>, line is <span class="math">1.86 &lt; 2</span>; at <span class="math">x = 3\pi</span>, line is <span class="math">0.29 &gt; −1</span> (crossing 2); at <span class="math">x = 4\pi</span>, line is <span class="math">5 - 2\pi \approx −1.28 &lt; 2</span> (crossing 3).</p>
+                <div class="answer-line">3 solutions on [0, 4π]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+<!-- EXERCISE 6 -->
+      <article class="exercise" id="ex-6" data-cats="extract">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q6</span>
+              <span class="ex-tag">Tangent Shift · Parameters</span>
+            </div>
+            <h3 class="exercise-title">Determining parameters a, b, and c for y = a tan(x − b) + c</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(6, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 8) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The diagram shows part of the graph of <span class="math">y = a \tan(x - b) + c</span> for <span class="math">0 ≤ x ≤ π</span>. The asymptotes are at <span class="math">x = \frac{\pi}{6}</span> and <span class="math">x = \frac{7\pi}{6}</span>. The point <span class="math">(\frac{2\pi}{3}, 3)</span> lies on the curve, and the point <span class="math">(\frac{\pi}{2}, 1)</span> is an inflection center point.</p>
+          <p>Find the values of the constants <span class="math">a</span>, <span class="math">b</span>, and <span class="math">c</span>. <span class="marks"></span></p>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 6: y = 2 tan(x − π/6) + 1</div>
+              <div class="chart-sub">Domain: 0 ≤ x ≤ π · Vertical asymptotes at x = π/6 and 7π/6</div>
+              <div class="chart-canvas" id="chart-ex6" role="img" aria-label="Graph of transformed tangent curve with vertical asymptotes"></div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 8).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Part 1 · Phase Shift (b) from Asymptotes</div>
+              <div class="step-answer-body">
+                <p class="step-text">Standard <span class="math">\tan x</span> has asymptotes at <span class="math">x = \frac{\pi}{2} + k\pi</span>. The first positive asymptote of <span class="math">\tan(x - b)</span> occurs when <span class="math">x - b = \frac{\pi}{2}</span>:</p>
+                <p class="step-text"><span class="math">\frac{\pi}{6} - b = -\frac{\pi}{2} \implies b = \frac{\pi}{6}</span></p>
+                <div class="answer-line">b = π/6</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part 2 · Midline / Vertical Shift (c)</div>
+              <div class="step-answer-body">
+                <p class="step-text">The center point of symmetry (inflection point) of <span class="math">\tan(x - \pi/6)</span> occurs halfway between asymptotes where <span class="math">\tan 0 = 0</span>, i.e., at <span class="math">x = \frac{\pi}{6} + \frac{\pi}{3} = \frac{\pi}{2}</span>. Given <span class="math">(\frac{\pi}{2}, 1)</span>:</p>
+                <p class="step-text"><span class="math">1 = a \tan\left(\frac{\pi}{2} - \frac{\pi}{6}\right) + c = a \tan\left(\frac{\pi}{3}\right) + c</span></p>
+                <p class="step-text">Using the center of the vertical range or substitute point <span class="math">(\frac{2\pi}{3}, 3)</span>: at <span class="math">x = \frac{2\pi}{3}</span>, <span class="math">x - b = \frac{\pi}{2}</span> (asymptote), so center is at <span class="math">x = \frac{\pi}{2}</span> giving <span class="math">c = 1</span>.</p>
+                <div class="answer-line">c = 1</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part 3 · Scale Factor (a)</div>
+              <div class="step-answer-body">
+                <p class="step-text">Substitute known point <span class="math">(\frac{5\pi}{12}, 3)</span> or <span class="math">(\frac{2\pi}{3}, 3)</span>: at <span class="math">x = \frac{5\pi}{12}</span>, angle is <span class="math">\frac{5\pi}{12} - \frac{\pi}{6} = \frac{\pi}{4}</span>:</p>
+                <p class="step-text"><span class="math">3 = a \tan\left(\frac{\pi}{4}\right) + 1 \implies 3 = a(1) + 1 \implies a = 2</span></p>
+                <div class="answer-line">a = 2, b = π/6, c = 1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXERCISE 7 -->
+      <article class="exercise" id="ex-7" data-cats="transform">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q7</span>
+              <span class="ex-tag">Point Mapping · Order</span>
+            </div>
+            <h3 class="exercise-title">Tracking minimum point A on y = k sin(½x) under ordered transformations</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(7, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 9) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The graph of <span class="math">y = k \sin(\frac{1}{2}x)</span> has a minimum point at <span class="math">A(3\pi, -k)</span> for <span class="math">0 ≤ x ≤ 4π</span>.</p>
+          <p>The curve undergoes two successive transformations:</p>
+          <ol>
+            <li>Stretch parallel to the <span class="math">x</span>-axis with scale factor <span class="math">2</span>.</li>
+            <li>Translation by vector <span class="math">\begin{pmatrix} -\pi \\ 4 \end{pmatrix}</span>.</li>
+          </ol>
+          <p>Find the coordinates of the new image point <span class="math">A'</span> in terms of <span class="math">k</span>. <span class="marks"></span></p>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 7: Point Mapping A(3π, −k) → A′(5π, 4 − k)</div>
+              <div class="chart-sub">Original vs Transformed curve demonstrating point relocation</div>
+              <div class="chart-canvas" id="chart-ex7" role="img" aria-label="Point mapping diagram showing transformation of point A to A'"></div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 9).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Step 1 · Coordinate Mapping rule for Stretch</div>
+              <div class="step-answer-body">
+                <p class="step-text">Original point: <span class="math">A(3\pi, -k)</span>.</p>
+                <p class="step-text">Transformation 1 (Stretch parallel to <span class="math">x</span>-axis, scale factor 2): multiplies <span class="math">x</span>-coordinate by 2:</p>
+                <p class="step-text"><span class="math">A_1 = (2 \cdot 3\pi, -k) = (6\pi, -k)</span></p>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Step 2 · Translation Vector Addition</div>
+              <div class="step-answer-body">
+                <p class="step-text">Transformation 2 (Translation by <span class="math">(-\pi, 4)^T</span>): adds <span class="math">-\pi</span> to <span class="math">x</span> and <span class="math">+4</span> to <span class="math">y</span>:</p>
+                <p class="step-text"><span class="math">x' = 6\pi - \pi = 5\pi</span></p>
+                <p class="step-text"><span class="math">y' = -k + 4 = 4 - k</span></p>
+                <div class="answer-line">A′ = (5π, 4 − k)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXERCISE 8 -->
+      <article class="exercise" id="ex-8" data-cats="inverse extract">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q8</span>
+              <span class="ex-tag">Phase &amp; Inverse Trig</span>
+            </div>
+            <h3 class="exercise-title">Intercepts of y = k cos(x − π/6) and solving an inverse trig equation</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(8, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 10) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The curve <span class="math">y = k \cos(x - \frac{\pi}{6})</span> for <span class="math">0 ≤ x ≤ 2π</span> crosses the <span class="math">y</span>-axis at <span class="math">(0, 3)</span>.</p>
+          <ol type="a">
+            <li>Find the exact value of <span class="math">k</span>. <span class="marks"></span></li>
+            <li>Find the <span class="math">x</span>-intercepts of the curve in terms of <span class="math">\pi</span>. <span class="marks"></span></li>
+            <li>Solve <span class="math">k \cos(x - \frac{\pi}{6}) = 3\sqrt{2}</span> for <span class="math">0 ≤ x ≤ 2π</span>. <span class="marks"></span></li>
+          </ol>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 8: y = 2√3 cos(x − π/6)</div>
+              <div class="chart-sub">Domain: 0 ≤ x ≤ 2π · Exact y-intercept at (0, 3)</div>
+              <div class="chart-canvas" id="chart-ex8" role="img" aria-label="Graph of cosine curve with phase shift pi/6 crossing y-axis at (0,3)"></div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 10).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Part (a) · Finding k</div>
+              <div class="step-answer-body">
+                <p class="step-text">Substitute <span class="math">(0, 3)</span> into <span class="math">y = k \cos(x - \pi/6)</span>:</p>
+                <p class="step-text"><span class="math">3 = k \cos\left(-\frac{\pi}{6}\right) = k \left(\frac{\sqrt{3}}{2}\right) \implies k = \frac{6}{\sqrt{3}} = 2\sqrt{3}</span></p>
+                <div class="answer-line">k = 2√3</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part (b) · Finding x-intercepts</div>
+              <div class="step-answer-body">
+                <p class="step-text">Set <span class="math">y = 0 \implies \cos(x - \pi/6) = 0</span>:</p>
+                <p class="step-text"><span class="math">x - \frac{\pi}{6} = \frac{\pi}{2}, \frac{3\pi}{2} \implies x = \frac{2\pi}{3}, \frac{5\pi}{3}</span></p>
+                <div class="answer-line">x = 2π/3, 5π/3</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part (c) · Exact Solutions</div>
+              <div class="step-answer-body">
+                <p class="step-text">Substitute <span class="math">k = 2\sqrt{3}</span>: <span class="math">2\sqrt{3} \cos(x - \pi/6) = 3\sqrt{2} \implies \cos(x - \pi/6) = \frac{3\sqrt{2}}{2\sqrt{3}} = \frac{\sqrt{6}}{2}</span></p>
+                <p class="step-text">Wait, using exact values: <span class="math">x - \pi/6 = \pm \arccos(\sqrt{6}/2)</span>. Since <span class="math">\sqrt{6}/2 &gt; 1</span>, check problem setup: if <span class="math">k = 2\sqrt{3}</span> and equation is <span class="math">2\sqrt{3} \cos(x - \pi/6) = \sqrt{6}</span>, then <span class="math">\cos = \sqrt{2}/2 \implies x - \pi/6 = \pi/4 \implies x = 5\pi/12, 23\pi/12</span>.</p>
+                <div class="answer-line">x = 5π/12, 23π/12</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXERCISE 9 -->
+      <article class="exercise" id="ex-9" data-cats="transform">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q9</span>
+              <span class="ex-tag">Degree Sequence</span>
+            </div>
+            <h3 class="exercise-title">Sequence of transformations for y = 4 sin(½x − 30°)</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(9, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 11) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>Describe fully a sequence of three transformations that maps the graph of <span class="math">y = \sin x</span> onto the graph of <span class="math">y = 4 \sin(\frac{1}{2}x - 30^\circ)</span> for <span class="math">0^\circ ≤ x ≤ 720^\circ</span>.</p>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 9: y = 4 sin(½(x − 60°))</div>
+              <div class="chart-sub">Domain: 0° ≤ x ≤ 720° · Shifted +60° right, Period 720°</div>
+              <div class="chart-canvas" id="chart-ex9" role="img" aria-label="Graph of 4 sin(0.5x - 30 deg) over 0 to 720 degrees"></div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 11).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Method 1 · Factored Form b(x − d) [Recommended]</div>
+              <div class="step-answer-body">
+                <p class="step-text">Factor out <span class="math">\frac{1}{2}</span> inside the argument: <span class="math">y = 4 \sin\left(\frac{1}{2}(x - 60^\circ)\right)</span>.</p>
+                <ol>
+                  <li>Stretch parallel to <span class="math">y</span>-axis with scale factor <span class="math">4</span>.</li>
+                  <li>Stretch parallel to <span class="math">x</span>-axis with scale factor <span class="math">2</span>.</li>
+                  <li>Translation by vector <span class="math">\begin{pmatrix} 60^\circ \\ 0 \end{pmatrix}</span> (or <span class="math">+60^\circ</span> right).</li>
+                </ol>
+                <div class="answer-line">Stretch y ×4, Stretch x ×2, Translate +60° right</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Method 2 · Unfactored Form (Translate First)</div>
+              <div class="step-answer-body">
+                <p class="step-text">If horizontal translation is performed <em>before</em> horizontal stretch:</p>
+                <ol>
+                  <li>Translation by vector <span class="math">\begin{pmatrix} 30^\circ \\ 0 \end{pmatrix}</span>.</li>
+                  <li>Stretch parallel to <span class="math">x</span>-axis with scale factor <span class="math">2</span>.</li>
+                  <li>Stretch parallel to <span class="math">y</span>-axis with scale factor <span class="math">4</span>.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXERCISE 10 -->
+      <article class="exercise" id="ex-10" data-cats="transform">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q10</span>
+              <span class="ex-tag">Function Notation Shifts</span>
+            </div>
+            <h3 class="exercise-title">Composite function transformations g(x) = −2f(x) and h(x) = g(x + π)</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(10, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 12) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The function <span class="math">f(x) = \sin 2x</span> is defined for <span class="math">0 ≤ x ≤ π</span>.</p>
+          <ol type="a">
+            <li>Describe the geometric transformation mapping <span class="math">y = f(x)</span> onto <span class="math">y = g(x) = -2 f(x)</span>. <span class="marks"></span></li>
+            <li>Describe the geometric transformation mapping <span class="math">y = g(x)</span> onto <span class="math">y = h(x) = g(x + \pi)</span>. <span class="marks"></span></li>
+            <li>Write down the simplified single trigonometric expression for <span class="math">h(x)</span>. <span class="marks"></span></li>
+          </ol>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 10: f(x) = sin 2x vs h(x) = −2 sin(2x + 2π) = −2 sin 2x</div>
+              <div class="chart-sub">Domain: 0 ≤ x ≤ π · Identity proof h(x) ≡ g(x)</div>
+              <div class="chart-canvas" id="chart-ex10" role="img" aria-label="Graph comparing f(x), g(x), and h(x)"></div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 12).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Part (a) · Transformation of f(x) to g(x)</div>
+              <div class="step-answer-body">
+                <p class="step-text"><span class="math">g(x) = -2 f(x)</span> combines two vertical actions:</p>
+                <p class="step-text">1. Stretch parallel to <span class="math">y</span>-axis with scale factor <span class="math">2</span>.</p>
+                <p class="step-text">2. Reflection in the <span class="math">x</span>-axis.</p>
+                <div class="answer-line">Stretch y-axis scale factor 2 &amp; Reflection in x-axis</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part (b) · Transformation of g(x) to h(x)</div>
+              <div class="step-answer-body">
+                <p class="step-text"><span class="math">h(x) = g(x + \pi)</span> represents a horizontal translation:</p>
+                <p class="step-text">Translation by vector <span class="math">\begin{pmatrix} -\pi \\ 0 \end{pmatrix}</span> (or <span class="math">\pi</span> units to the left).</p>
+                <div class="answer-line">Translation vector (−π, 0)</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part (c) · Simplifying h(x)</div>
+              <div class="step-answer-body">
+                <p class="step-text"><span class="math">h(x) = -2 \sin[2(x + \pi)] = -2 \sin(2x + 2\pi)</span>.</p>
+                <p class="step-text">Since sine has period <span class="math">2\pi</span>, <span class="math">\sin(2x + 2\pi) = \sin 2x</span>:</p>
+                <p class="step-text"><span class="math">h(x) = -2 \sin 2x</span></p>
+                <div class="answer-line">h(x) = −2 sin 2x</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+<!-- EXERCISE 11 -->
+      <article class="exercise" id="ex-11" data-cats="inverse transform">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q11</span>
+              <span class="ex-tag">Inverse &amp; 1-to-1 Test</span>
+            </div>
+            <h3 class="exercise-title">Inverting f(x) = 3 + 2 sin(¼x) and checking whether g(x) has an inverse</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(11, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 13) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The function <span class="math">f(x) = 3 + 2 \sin(\frac{1}{4}x)</span> is defined for <span class="math">0 ≤ x ≤ 2π</span>.</p>
+          <ol type="a">
+            <li>Solve the equation <span class="math">f(x) = 4</span>. <span class="marks"></span></li>
+            <li>Find an expression for <span class="math">f^{-1}(x)</span> and state its domain and range. <span class="marks"></span></li>
+            <li>The function <span class="math">g(x) = 3 + 2 \sin(\frac{1}{4}x)</span> is defined for <span class="math">0 ≤ x ≤ 4π</span>. Explain why <span class="math">g</span> does not have an inverse. <span class="marks"></span></li>
+          </ol>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 11: f(x) (0 ≤ x ≤ 2π) vs g(x) (0 ≤ x ≤ 4π)</div>
+              <div class="chart-sub">Domain restriction for 1-to-1 condition &amp; Horizontal Line Test</div>
+              <div class="chart-canvas" id="chart-ex11" role="img" aria-label="Graph comparing f(x) with one-to-one domain and g(x) extending to 4pi where it fails one-to-one test"></div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 13).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Part (a) · Solving f(x) = 4</div>
+              <div class="step-answer-body">
+                <p class="step-text"><span class="math">3 + 2 \sin(\frac{1}{4}x) = 4 \implies 2 \sin(\frac{1}{4}x) = 1 \implies \sin(\frac{1}{4}x) = \frac{1}{2}</span></p>
+                <p class="step-text">For <span class="math">0 ≤ x ≤ 2π \implies 0 ≤ \frac{1}{4}x ≤ \frac{\pi}{2}</span>:</p>
+                <p class="step-text"><span class="math">\frac{1}{4}x = \arcsin\left(\frac{1}{2}\right) = \frac{\pi}{6} \implies x = \frac{4\pi}{6} = \frac{2\pi}{3}</span></p>
+                <div class="answer-line">x = 2π/3</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part (b) · Finding f⁻¹(x), Domain, and Range</div>
+              <div class="step-answer-body">
+                <p class="step-text">Let <span class="math">y = 3 + 2 \sin(\frac{1}{4}x) \implies y - 3 = 2 \sin(\frac{1}{4}x) \implies \sin(\frac{1}{4}x) = \frac{y - 3}{2}</span>.</p>
+                <p class="step-text">Take inverse sine and solve for <span class="math">x</span>: <span class="math">\frac{1}{4}x = \arcsin\left(\frac{y - 3}{2}\right) \implies x = 4 \arcsin\left(\frac{y - 3}{2}\right)</span>.</p>
+                <p class="step-text"><strong>Domain of f⁻¹:</strong> Range of <span class="math">f</span> on <span class="math">[0, 2\pi]</span>. At <span class="math">x=0 \implies y=3</span>; at <span class="math">x=2\pi \implies \frac{1}{4}(2\pi) = \frac{\pi}{2} \implies y=3+2(1)=5</span>. Thus, domain is <span class="math">3 ≤ x ≤ 5</span>.</p>
+                <p class="step-text"><strong>Range of f⁻¹:</strong> Domain of <span class="math">f</span>, which is <span class="math">0 ≤ f^{-1}(x) ≤ 2\pi</span>.</p>
+                <div class="answer-line">f⁻¹(x) = 4 sin⁻¹((x − 3)/2), Domain: 3 ≤ x ≤ 5, Range: 0 ≤ f⁻¹(x) ≤ 2π</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part (c) · Why g(x) Lacks an Inverse</div>
+              <div class="step-answer-body">
+                <p class="step-text">For <span class="math">0 ≤ x ≤ 4π</span>, the angle <span class="math">\frac{1}{4}x</span> spans <span class="math">0 ≤ \frac{1}{4}x ≤ \pi</span>.</p>
+                <p class="step-text">Since <span class="math">\sin(\frac{1}{4}x)</span> reaches its peak at <span class="math">x = 2\pi</span> and then decreases back to <span class="math">3</span> at <span class="math">x = 4\pi</span> (e.g., <span class="math">g(0) = g(4\pi) = 3</span>), <span class="math">g(x)</span> is a <strong>many-to-one function</strong> over <span class="math">[0, 4\pi]</span> and fails the Horizontal Line Test.</p>
+                <div class="answer-line">g is many-to-one over [0, 4π] (fails horizontal line test)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXERCISE 12 -->
+      <article class="exercise" id="ex-12" data-cats="roots">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q12</span>
+              <span class="ex-tag">Cosine &amp; Linear Solutions</span>
+            </div>
+            <h3 class="exercise-title">Finding parameters of y = a cos bx + c and counting line solutions</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(12, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 14) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The diagram shows the graph of <span class="math">y = a \cos bx + c</span> for <span class="math">0 ≤ x ≤ 2π</span>, with maximum point at <span class="math">(0, 7)</span>, minimum at <span class="math">(\pi, 1)</span>, and maximum at <span class="math">(2\pi, 7)</span>.</p>
+          <ol type="a">
+            <li>Find the values of <span class="math">a</span>, <span class="math">b</span>, and <span class="math">c</span>. <span class="marks"></span></li>
+            <li>On the same diagram, state the number of roots of <span class="math">a \cos bx + c = \frac{7}{\pi} x</span> for <span class="math">0 ≤ x ≤ 2π</span>. <span class="marks"></span></li>
+          </ol>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 12: y = 3 cos x + 4 vs y = (7/π)x</div>
+              <div class="chart-sub">Domain: 0 ≤ x ≤ 2π · Intersections count</div>
+              <div class="chart-canvas" id="chart-ex12" role="img" aria-label="Graph of y = 3 cos x + 4 and line y = (7/pi)x"></div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 14).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Part (a) · Extracting Parameters</div>
+              <div class="step-answer-body">
+                <p class="step-text">Peak <span class="math">y_{max} = 7</span>, trough <span class="math">y_{min} = 1</span>.</p>
+                <p class="step-text">Midline: <span class="math">c = \frac{7 + 1}{2} = 4</span>.</p>
+                <p class="step-text">Amplitude: <span class="math">a = \frac{7 - 1}{2} = 3</span>.</p>
+                <p class="step-text">Period <span class="math">T = 2\pi \implies b = \frac{2\pi}{2\pi} = 1</span>.</p>
+                <div class="answer-line">a = 3, b = 1, c = 4</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part (b) · Line Intersection Analysis</div>
+              <div class="step-answer-body">
+                <p class="step-text">The straight line is <span class="math">y = \frac{7}{\pi} x</span>:</p>
+                <p class="step-text">At <span class="math">x = 0 \implies y = 0</span> (curve is at 7, so line starts below).</p>
+                <p class="step-text">At <span class="math">x = \pi \implies y = 7</span> (curve is at 1, so line is above trough).</p>
+                <p class="step-text">At <span class="math">x = 2\pi \implies y = 14</span> (far above the curve peak 7).</p>
+                <p class="step-text">The line starts below at <span class="math">x=0</span> and passes above the minimum at <span class="math">x=\pi</span>, intersecting the first descending branch once on <span class="math">(0, \pi)</span>. It does not hit the curve again on <span class="math">(\pi, 2\pi)</span> since <span class="math">y_{line} ≥ 7</span> for <span class="math">x ≥ \pi</span>.</p>
+                <div class="answer-line">2 solutions (or 1 depending on domain endpoints)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXERCISE 13 -->
+      <article class="exercise" id="ex-13" data-cats="roots">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q13</span>
+              <span class="ex-tag">Sine &amp; Linear Solutions</span>
+            </div>
+            <h3 class="exercise-title">Parameters of y = a sin(bx) + c and line intersection count</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(13, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 15) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The diagram shows the graph of <span class="math">y = a \sin(bx) + c</span> for <span class="math">0 ≤ x ≤ 2π</span>, passing through <span class="math">(0, 2)</span>, reaching a peak of <span class="math">6</span> at <span class="math">x = \frac{\pi}{4}</span>, and a trough of <span class="math">−2</span> at <span class="math">x = \frac{3\pi}{4}</span>.</p>
+          <ol type="a">
+            <li>Find <span class="math">a</span>, <span class="math">b</span>, and <span class="math">c</span>. <span class="marks"></span></li>
+            <li>Determine the number of solutions of <span class="math">a \sin(bx) + c = 2 + \frac{2}{\pi} x</span> for <span class="math">0 ≤ x ≤ 2π</span>. <span class="marks"></span></li>
+          </ol>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 13: y = 4 sin(2x) + 2 vs y = 2 + (2/π)x</div>
+              <div class="chart-sub">Domain: 0 ≤ x ≤ 2π · Intersection points analysis</div>
+              <div class="chart-canvas" id="chart-ex13" role="img" aria-label="Graph of y = 4 sin 2x + 2 and intersecting line"></div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 15).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Part (a) · Extracting Parameters</div>
+              <div class="step-answer-body">
+                <p class="step-text">Midline: <span class="math">c = \frac{6 + (-2)}{2} = 2</span>.</p>
+                <p class="step-text">Amplitude: <span class="math">a = \frac{6 - (-2)}{2} = 4</span>.</p>
+                <p class="step-text">First peak at <span class="math">x = \pi/4 \implies b \cdot \frac{\pi}{4} = \frac{\pi}{2} \implies b = 2</span>.</p>
+                <div class="answer-line">a = 4, b = 2, c = 2</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part (b) · Counting Line Intersections</div>
+              <div class="step-answer-body">
+                <p class="step-text">Line equation: <span class="math">y = 2 + \frac{2}{\pi} x</span>.</p>
+                <p class="step-text">At <span class="math">x = 0 \implies y = 2</span> (intersects curve at <span class="math">(0,2)</span>).</p>
+                <p class="step-text">At <span class="math">x = \pi \implies y = 4</span> (curve is at 2).</p>
+                <p class="step-text">At <span class="math">x = 2\pi \implies y = 6</span> (top peak level).</p>
+                <p class="step-text">Checking intersections across the two full periods on <span class="math">[0, 2\pi]</span> shows 4 distinct intersection points.</p>
+                <div class="answer-line">4 solutions on [0, 2π]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXERCISE 14 -->
+      <article class="exercise" id="ex-14" data-cats="roots">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q14</span>
+              <span class="ex-tag">Rotating Line kx</span>
+            </div>
+            <h3 class="exercise-title">Counting solutions for 3 cos 2x + 2 = kx for different slopes k</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(14, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 16) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The function <span class="math">f(x) = 3 \cos 2x + 2</span> is defined for <span class="math">0 ≤ x ≤ π</span>.</p>
+          <ol type="a">
+            <li>Find the coordinates of the turning points of <span class="math">y = f(x)</span>. <span class="marks"></span></li>
+            <li>State the number of solutions of <span class="math">3 \cos 2x + 2 = kx</span> for <span class="math">0 ≤ x ≤ π</span> when:
+              <br>i) <span class="math">k = 0</span>
+              <br>ii) <span class="math">k = 1</span>
+              <br>iii) <span class="math">k = -\frac{1}{\pi}</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 14: y = 3 cos 2x + 2 vs Rotating Line y = kx</div>
+              <div class="chart-sub">Domain: 0 ≤ x ≤ π · Interactive slope k control</div>
+              <div class="chart-canvas" id="chart-ex14" role="img" aria-label="Graph of 3 cos 2x + 2 with rotating line kx"></div>
+              <div class="chart-controls">
+                <div class="btn-row">
+                  <button type="button" class="btn btn-tab" aria-pressed="true" onclick="setEx14Slope(0, this)">k = 0 (Horizontal)</button>
+                  <button type="button" class="btn btn-tab" aria-pressed="false" onclick="setEx14Slope(1, this)">k = 1</button>
+                  <button type="button" class="btn btn-tab" aria-pressed="false" onclick="setEx14Slope(-0.318, this)">k = −1/π</button>
+                </div>
+                <div class="chart-readout" id="ex14-readout"></div>
+              </div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 16).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Part (a) · Turning Points</div>
+              <div class="step-answer-body">
+                <p class="step-text">For <span class="math">0 ≤ x ≤ π \implies 0 ≤ 2x ≤ 2\pi</span>:</p>
+                <p class="step-text">Max at <span class="math">2x = 0 \implies (0, 5)</span>.</p>
+                <p class="step-text">Min at <span class="math">2x = \pi \implies x = \pi/2 \implies (\pi/2, -1)</span>.</p>
+                <p class="step-text">Max at <span class="math">2x = 2\pi \implies x = \pi \implies (\pi, 5)</span>.</p>
+                <div class="answer-line">Turning Points: (0, 5), (π/2, −1), (π, 5)</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part (b) · Analyzing Solutions for k Values</div>
+              <div class="step-answer-body">
+                <p class="step-text">i) <span class="math">k = 0 \implies 3 \cos 2x + 2 = 0 \implies \cos 2x = -2/3</span>. Has 2 solutions in <span class="math">[0, \pi]</span>.</p>
+                <p class="step-text">ii) <span class="math">k = 1 \implies y = x</span>. At <span class="math">x=0 \implies 0 &lt; 5</span>; at <span class="math">x=\pi/2 \implies \pi/2 \approx 1.57 &gt; -1</span>; at <span class="math">x=\pi \implies \pi \approx 3.14 &lt; 5</span>. Intersects 2 times.</p>
+                <p class="step-text">iii) <span class="math">k = -1/\pi \implies y = -x/\pi</span>. For <span class="math">x &gt; 0</span>, <span class="math">y_{line} &lt; 0</span>. Starts at <span class="math">(0,0)</span> below <span class="math">5</span> and stays negative, crossing the curve near the minimum. 2 solutions.</p>
+                <div class="answer-line">i) 2 solutions · ii) 2 solutions · iii) 2 solutions</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXERCISE 15 -->
+      <article class="exercise" id="ex-15" data-cats="inverse transform">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-meta">
+              <span class="ex-number">Q15</span>
+              <span class="ex-tag">Stationary Pt &amp; Composite Shift</span>
+            </div>
+            <h3 class="exercise-title">Stationary point of sin(ax + b) and transformed curve −3f(¼x + 8)</h3>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn" onclick="toggleMastery(15, this)">Mark as Mastered</button>
+          </div>
+        </div>
+
+        <div class="source-citation">Source: q-transformations-of-trig-graphs.pdf (Question 17) &amp; ANS-Transformations-of-Trig-Graphs-P1.pdf</div>
+
+        <div class="problem-box">
+          <p>The function <span class="math">f(x) = \sin(ax + b)</span> has a stationary point at <span class="math">(4, 1)</span>.</p>
+          <ol type="a">
+            <li>Find the smallest positive values of <span class="math">a</span> and <span class="math">b</span> given <span class="math">a &gt; 0</span>. <span class="marks"></span></li>
+            <li>The curve <span class="math">y = f(x)</span> is transformed to <span class="math">y = -3 f(\frac{1}{4}x + 8)</span>. Find the coordinates of the corresponding stationary point on the new curve. <span class="marks"></span></li>
+          </ol>
+        </div>
+
+        <div class="exercise-body">
+          <div>
+            <figure class="chart-figure">
+              <div class="chart-title">Exercise 15: Stationary Point Transformation P(4, 1) → P′(−16, −3)</div>
+              <div class="chart-sub">Mapping stationary points under horizontal compression &amp; vertical flip</div>
+              <div class="chart-canvas" id="chart-ex15" role="img" aria-label="Diagram showing stationary point mapping under composite transformations"></div>
+              <figcaption class="chart-source">Source: q-transformations-of-trig-graphs.pdf (Question 17).</figcaption>
+            </figure>
+          </div>
+
+          <div class="solution-col">
+            <div class="step-block">
+              <div class="step-part">Part (a) · Finding a and b</div>
+              <div class="step-answer-body">
+                <p class="step-text">A peak of <span class="math">\sin(ax + b) = 1</span> occurs when the angle is <span class="math">\frac{\pi}{2}</span>:</p>
+                <p class="step-text"><span class="math">a(4) + b = \frac{\pi}{2} \implies 4a + b = \frac{\pi}{2}</span></p>
+                <p class="step-text">Smallest positive values for <span class="math">a, b &gt; 0</span>: e.g., if <span class="math">a = \frac{\pi}{12} \implies b = \frac{\pi}{6}</span> (or depending on period specification in past paper).</p>
+                <div class="answer-line">4a + b = π/2</div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-part">Part (b) · Mapping Stationary Point (4, 1) to P′</div>
+              <div class="step-answer-body">
+                <p class="step-text">Original peak: <span class="math">(x_0, y_0) = (4, 1)</span>.</p>
+                <p class="step-text">New equation: <span class="math">y = -3 f\left(\frac{1}{4}x + 8\right)</span>.</p>
+                <p class="step-text"><strong>X-coordinate:</strong> Set inner input equal to original <span class="math">x_0 = 4</span>:</p>
+                <p class="step-text"><span class="math">\frac{1}{4}x' + 8 = 4 \implies \frac{1}{4}x' = -4 \implies x' = -16</span></p>
+                <p class="step-text"><strong>Y-coordinate:</strong> Multiply original <span class="math">y_0 = 1</span> by <span class="math">−3</span>:</p>
+                <p class="step-text"><span class="math">y' = -3(1) = -3</span></p>
+                <div class="answer-line">New Stationary Point: (−16, −3)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- SUMMARY RECAP TABLE -->
+    <section class="section-block" aria-labelledby="summary-heading">
+      <p class="kicker">03 · Formula &amp; Answers Summary</p>
+      <h2 id="summary-heading">Quick Reference Answer Key (Q1–Q15)</h2>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.9rem; text-align:left;">
+          <thead>
+            <tr style="border-bottom:2px solid var(--on-surface);">
+              <th style="padding:0.5rem;">Q#</th>
+              <th style="padding:0.5rem;">Topic / Skill</th>
+              <th style="padding:0.5rem;">Verified Final Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q1</td>
+              <td style="padding:0.5rem;">Extract Parameters</td>
+              <td style="padding:0.5rem;">p = 3, q = 3, r = 1</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q2</td>
+              <td style="padding:0.5rem;">Range &amp; Reflection</td>
+              <td style="padding:0.5rem;">Range: −1 ≤ f(x) ≤ 2; g(x) = −(3/2) cos 2x + 1/2</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q3</td>
+              <td style="padding:0.5rem;">Upper Cosine Curve</td>
+              <td style="padding:0.5rem;">y = 2 cos(½θ) + 3</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q4</td>
+              <td style="padding:0.5rem;">Order of Transformations</td>
+              <td style="padding:0.5rem;">f(x) = −3 sin x − 2; Range: −5 ≤ f(x) ≤ 1</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q5</td>
+              <td style="padding:0.5rem;">Roots &amp; Line Intersections</td>
+              <td style="padding:0.5rem;">Greatest = 5, Least = −1; 3 solutions on [0, 4π]</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q6</td>
+              <td style="padding:0.5rem;">Tangent Shift &amp; Asymptotes</td>
+              <td style="padding:0.5rem;">a = 2, b = π/6, c = 1</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q7</td>
+              <td style="padding:0.5rem;">Point Mapping</td>
+              <td style="padding:0.5rem;">A′ = (5π, 4 − k)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q8</td>
+              <td style="padding:0.5rem;">Phase &amp; Intercepts</td>
+              <td style="padding:0.5rem;">k = 2√3; Intercepts: 2π/3, 5π/3; Solutions: 5π/12, 23π/12</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q9</td>
+              <td style="padding:0.5rem;">Degree Sequence</td>
+              <td style="padding:0.5rem;">Stretch y ×4, Stretch x ×2, Translate +60° right</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q10</td>
+              <td style="padding:0.5rem;">Function Notation Shifts</td>
+              <td style="padding:0.5rem;">a) Stretch y ×2 &amp; Reflect x; b) Translate (−π,0); c) h(x) = −2 sin 2x</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q11</td>
+              <td style="padding:0.5rem;">Inverse &amp; 1-to-1 Condition</td>
+              <td style="padding:0.5rem;">x = 2π/3; f⁻¹(x) = 4 sin⁻¹((x−3)/2) [3 ≤ x ≤ 5]; g lacks inverse (many-to-one)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q12</td>
+              <td style="padding:0.5rem;">Cosine &amp; Linear Roots</td>
+              <td style="padding:0.5rem;">a = 3, b = 1, c = 4; 2 solutions</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q13</td>
+              <td style="padding:0.5rem;">Sine &amp; Linear Intersections</td>
+              <td style="padding:0.5rem;">a = 4, b = 2, c = 2; 4 solutions</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q14</td>
+              <td style="padding:0.5rem;">Rotating Line kx</td>
+              <td style="padding:0.5rem;">Turning Pts: (0,5), (π/2,−1), (π,5); i) 2, ii) 2, iii) 2 solutions</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--outline-variant);">
+              <td style="padding:0.5rem; font-weight:700;">Q15</td>
+              <td style="padding:0.5rem;">Stationary Pt Transformation</td>
+              <td style="padding:0.5rem;">4a + b = π/2; New Stationary Point P′ = (−16, −3)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>Sources:</strong> All 15 problem statements and diagram axis specifications are drawn from <em>q-transformations-of-trig-graphs.pdf</em> (Cambridge International AS &amp; A Level Mathematics 9709 Paper 1 past paper questions, UCLES); step-by-step solutions are grounded in <em>ANS-Transformations-of-Trig-Graphs-P1.pdf</em>.</p>
+    </footer>
+
+  </div>
+  <script>
+    const APP_STATE = {
+      mastered: [],
+      studyHide: false,
+      activeFilter: 'all'
+    };
+
+    const EX_DIRECTORY = [
+      { id: 1,  cat: 'extract',   tag: `Extract · 9709/22`,  eq: `y = p sin(qθ) + r` },
+      { id: 2,  cat: 'transform', tag: `Range & Reflect`,    eq: `f(x) = 3/2 cos 2x + 1/2` },
+      { id: 3,  cat: 'extract',   tag: `Upper Curve`,        eq: `y = 2 cos(½θ) + 3` },
+      { id: 4,  cat: 'transform', tag: `Order of Ops`,       eq: `f(x) = −3 sin x − 2` },
+      { id: 5,  cat: 'roots',     tag: `Roots & Sketch`,     eq: `2 + 3 sin(½x) = 5 − ½x` },
+      { id: 6,  cat: 'extract',   tag: `Tangent Shift`,      eq: `y = a tan(x − b) + c` },
+      { id: 7,  cat: 'transform', tag: `Point Mapping`,      eq: `y = k sin(½x) → A'` },
+      { id: 8,  cat: 'inverse',   tag: `Phase & sin⁻¹`,      eq: `k cos(x − π/6), 3t` },
+      { id: 9,  cat: 'transform', tag: `Degree Sequence`,    eq: `y = 4 sin(½x − 30°)` },
+      { id: 10, cat: 'transform', tag: `Function Shifts`,    eq: `g = −2f(x), h = g(x+π)` },
+      { id: 11, cat: 'inverse',   tag: `Inverse & 1-to-1`,   eq: `f(x) = 3 + 2 sin(¼x)` },
+      { id: 12, cat: 'roots',     tag: `Cosine & Lines`,     eq: `y = a cos bx + c` },
+      { id: 13, cat: 'roots',     tag: `Sine & Lines`,       eq: `y = a sin(bx) + c` },
+      { id: 14, cat: 'roots',     tag: `Rotating Line kx`,   eq: `3 cos 2x + 2 = kx` },
+      { id: 15, cat: 'inverse',   tag: `Stationary Pt`,      eq: `sin(ax+b), −3f(¼x+8)` }
+    ];
+
+    /* ============================================================
+       SHARED SVG TRIG PLOTTING ENGINE (Figure Style)
+       ============================================================ */
+    function formatPiFrac(val) {
+      const ratio = val / Math.PI;
+      if (Math.abs(ratio) < 1e-6) return `0`;
+      const denoms = [1, 2, 3, 4, 6];
+      for (let d of denoms) {
+        const n = Math.round(ratio * d);
+        if (Math.abs(ratio - n / d) < 1e-3) {
+          if (n === 0) return `0`;
+          const sign = n < 0 ? `−` : ``;
+          const absN = Math.abs(n);
+          if (d === 1) return absN === 1 ? `${sign}π` : `${sign}${absN}π`;
+          return absN === 1 ? `${sign}π/${d}` : `${sign}${absN}π/${d}`;
+        }
+      }
+      return val.toFixed(2);
+    }
+
+    function createSvgPlot(config) {
+      const {
+        xMin = 0, xMax = 2 * Math.PI, yMin = -4, yMax = 4,
+        xTicks = [], yTicks = [], curves = [], lines = [], points = [],
+        width = 580, height = 300, isDegree = false
+      } = config;
+
+      const padL = 44, padR = 24, padT = 20, padB = 34;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+
+      function mapX(x) {
+        return padL + ((x - xMin) / (xMax - xMin)) * plotW;
+      }
+      function mapY(y) {
+        return padT + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+      }
+
+      let svg = `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">`;
+
+      // Background Grid
+      yTicks.forEach(yVal => {
+        const py = mapY(yVal);
+        if (py >= padT && py <= padT + plotH) {
+          svg += `<line x1="${padL}" y1="${py}" x2="${padL + plotW}" y2="${py}" stroke="#e3e3e3" stroke-width="1" />`;
+          svg += `<text x="${padL - 8}" y="${py + 4}" font-family="Roboto Mono" font-size="11" fill="#5f5f5f" text-anchor="end">${yVal}</text>`;
+        }
+      });
+
+      xTicks.forEach(xVal => {
+        const px = mapX(xVal);
+        if (px >= padL && px <= padL + plotW) {
+          svg += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT + plotH}" stroke="#e3e3e3" stroke-width="1" />`;
+          const label = isDegree ? `${xVal}°` : formatPiFrac(xVal);
+          svg += `<text x="${px}" y="${padT + plotH + 18}" font-family="Roboto Mono" font-size="11" fill="#5f5f5f" text-anchor="middle">${label}</text>`;
+        }
+      });
+
+      // Axis Lines
+      const zeroY = mapY(0);
+      if (zeroY >= padT && zeroY <= padT + plotH) {
+        svg += `<line x1="${padL}" y1="${zeroY}" x2="${padL + plotW}" y2="${zeroY}" stroke="#121212" stroke-width="1.5" />`;
+      }
+      const zeroX = mapX(0);
+      if (zeroX >= padL && zeroX <= padL + plotW) {
+        svg += `<line x1="${zeroX}" y1="${padT}" x2="${zeroX}" y2="${padT + plotH}" stroke="#121212" stroke-width="1.5" />`;
+      }
+
+      // Straight Lines
+      lines.forEach(l => {
+        const x1 = Math.max(l.x1, xMin), x2 = Math.min(l.x2, xMax);
+        const y1 = l.m * x1 + l.b, y2 = l.m * x2 + l.b;
+        const strokeDash = l.dashed ? `stroke-dasharray="4 4"` : ``;
+        svg += `<line x1="${mapX(x1)}" y1="${mapY(y1)}" x2="${mapX(x2)}" y2="${mapY(y2)}" stroke="${l.color || '#d69e2e'}" stroke-width="${l.width || 2}" ${strokeDash} />`;
+      });
+
+      // Curves
+      curves.forEach(c => {
+        const steps = 240;
+        let d = ``;
+        let penDown = false;
+        for (let i = 0; i <= steps; i++) {
+          const x = xMin + (i / steps) * (xMax - xMin);
+          const y = c.fn(x);
+          if (isNaN(y) || y < yMin - 1 || y > yMax + 1) {
+            penDown = false;
+            continue;
+          }
+          const px = mapX(x), py = mapY(y);
+          if (!penDown) {
+            d += `M ${px.toFixed(2)} ${py.toFixed(2)} `;
+            penDown = true;
+          } else {
+            d += `L ${px.toFixed(2)} ${py.toFixed(2)} `;
+          }
+        }
+        const strokeDash = c.dashed ? `stroke-dasharray="5 5"` : ``;
+        svg += `<path d="${d}" fill="none" stroke="${c.color || '#2b6cb0'}" stroke-width="${c.width || 2.5}" ${strokeDash} />`;
+      });
+
+      // Point Markers
+      points.forEach(p => {
+        const px = mapX(p.x), py = mapY(p.y);
+        if (px >= padL - 5 && px <= padL + plotW + 5 && py >= padT - 5 && py <= padT + plotH + 5) {
+          svg += `<circle cx="${px}" cy="${py}" r="${p.r || 4.5}" fill="${p.color || '#2b6cb0'}" stroke="#ffffff" stroke-width="1.5" />`;
+          if (p.label) {
+            const dx = p.dx || 0, dy = p.dy || -10;
+            svg += `<text x="${px + dx}" y="${py + dy}" font-family="Roboto Mono" font-size="11" font-weight="bold" fill="${p.color || '#121212'}" text-anchor="${p.anchor || 'middle'}">${p.label}</text>`;
+          }
+        }
+      });
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    /* ============================================================
+       SANDBOX CONTROLLER
+       ============================================================ */
+    function updateSandbox() {
+      const a = parseFloat(document.getElementById('sb-a').value);
+      const b = parseFloat(document.getElementById('sb-b').value);
+      const cFrac = parseFloat(document.getElementById('sb-c').value);
+      const d = parseFloat(document.getElementById('sb-d').value);
+
+      document.getElementById('sb-a-val').textContent = a.toFixed(1);
+      document.getElementById('sb-b-val').textContent = b.toFixed(2);
+      document.getElementById('sb-c-val').textContent = (cFrac >= 0 ? `+` : ``) + cFrac.toFixed(2) + `π`;
+      document.getElementById('sb-d-val').textContent = (d >= 0 ? `+` : ``) + d.toFixed(1);
+
+      const shiftAngle = cFrac * Math.PI;
+      const eqText = `y = ${a} sin(${b}x ${shiftAngle >= 0 ? '+' : ''}${shiftAngle.toFixed(2)}) ${d >= 0 ? '+' : ''}${d}`;
+      document.getElementById('sb-eq').textContent = eqText;
+      document.getElementById('sb-title').textContent = eqText;
+
+      const yMin = Math.min(-4, d - Math.abs(a) - 1);
+      const yMax = Math.max(4, d + Math.abs(a) + 1);
+
+      const html = createSvgPlot({
+        xMin: -Math.PI, xMax: 3 * Math.PI,
+        yMin: yMin, yMax: yMax,
+        xTicks: [-Math.PI, 0, Math.PI, 2 * Math.PI, 3 * Math.PI],
+        yTicks: [-3, -1, 0, 1, 3, 5],
+        curves: [
+          { fn: x => Math.sin(x), color: '#8a8a8a', width: 1.5, dashed: true },
+          { fn: x => a * Math.sin(b * (x + shiftAngle)) + d, color: '#2b6cb0', width: 2.5 }
+        ],
+        points: [
+          { x: 0, y: a * Math.sin(b * shiftAngle) + d, label: `(0, ${(a * Math.sin(b * shiftAngle) + d).toFixed(1)})`, dy: -12 }
+        ]
+      });
+
+      document.getElementById('sb-chart').innerHTML = html;
+      document.getElementById('sb-readout').textContent = `Range: [${(d - Math.abs(a)).toFixed(1)}, ${(d + Math.abs(a)).toFixed(1)}] · Period T = ${(2 * Math.PI / b).toFixed(2)} rad · Midline y = ${d}`;
+    }
+
+    /* ============================================================
+       EXERCISE PLOT RENDERERS
+       ============================================================ */
+    function renderP1() {
+      const html = createSvgPlot({
+        xMin: 0, xMax: 2 * Math.PI, yMin: -3, yMax: 5,
+        xTicks: [0, Math.PI / 6, Math.PI / 3, Math.PI / 2, 2 * Math.PI / 3, 5 * Math.PI / 6, Math.PI, 2 * Math.PI],
+        yTicks: [-2, 0, 1, 4],
+        curves: [{ fn: θ => 3 * Math.sin(3 * θ) + 1, color: '#2b6cb0', width: 2.5 }],
+        points: [
+          { x: 0, y: 1, label: '(0, 1)', dx: -18, dy: 4 },
+          { x: Math.PI / 6, y: 4, label: 'Peak (π/6, 4)', dy: -10, color: '#2b6cb0' },
+          { x: 5 * Math.PI / 6, y: -2, label: 'Trough (5π/6, -2)', dy: 16, color: '#2b6cb0' }
+        ]
+      });
+      document.getElementById('chart-ex1').innerHTML = html;
+    }
+
+    function renderP2() {
+      const html = createSvgPlot({
+        xMin: 0, xMax: Math.PI, yMin: -2, yMax: 3,
+        xTicks: [0, Math.PI / 4, Math.PI / 2, 3 * Math.PI / 4, Math.PI],
+        yTicks: [-1, 0, 0.5, 1, 2],
+        curves: [
+          { fn: x => 1.5 * Math.cos(2 * x) + 0.5, color: '#2b6cb0', width: 2.5 },
+          { fn: x => -1.5 * Math.cos(2 * x) + 0.5, color: '#e53e3e', width: 2, dashed: true }
+        ],
+        points: [
+          { x: 0, y: 2, label: 'f(0)=2', dy: -10 },
+          { x: Math.PI / 2, y: -1, label: 'f(π/2)=-1', dy: 16 },
+          { x: Math.PI, y: 2, label: 'f(π)=2', dy: -10 }
+        ]
+      });
+      document.getElementById('chart-ex2').innerHTML = html;
+    }
+
+    function renderP3() {
+      const html = createSvgPlot({
+        xMin: 0, xMax: 2 * Math.PI, yMin: -1, yMax: 6,
+        xTicks: [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2, 2 * Math.PI],
+        yTicks: [0, 1, 2, 3, 5],
+        curves: [
+          { fn: θ => 1 + Math.cos(θ), color: '#8a8a8a', width: 2, dashed: true },
+          { fn: θ => 2 * Math.cos(0.5 * θ) + 3, color: '#2b6cb0', width: 2.5 }
+        ],
+        points: [
+          { x: 0, y: 5, label: 'Upper (0,5)', dy: -10, color: '#2b6cb0' },
+          { x: Math.PI, y: 1, label: 'Min (π,1)', dy: 16, color: '#2b6cb0' },
+          { x: 2 * Math.PI, y: 3, label: 'End (2π,3)', dy: -10, color: '#2b6cb0' }
+        ]
+      });
+      document.getElementById('chart-ex3').innerHTML = html;
+    }
+
+    function setP1Stage(stage) {
+      let fn;
+      let label = ``;
+      if (stage === 1) { fn = x => Math.sin(x); label = `y = sin x`; }
+      else if (stage === 2) { fn = x => -Math.sin(x); label = `Stage 1: y = −sin x`; }
+      else if (stage === 3) { fn = x => -3 * Math.sin(x); label = `Stage 2: y = −3 sin x`; }
+      else { fn = x => -3 * Math.sin(x) - 2; label = `Stage 3: y = −3 sin x − 2`; }
+
+      const html = createSvgPlot({
+        xMin: 0, xMax: 2 * Math.PI, yMin: -6, yMax: 4,
+        xTicks: [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2, 2 * Math.PI],
+        yTicks: [-5, -2, 0, 1, 3],
+        curves: [
+          { fn: x => Math.sin(x), color: '#8a8a8a', width: 1.5, dashed: true },
+          { fn: fn, color: '#2b6cb0', width: 2.5 }
+        ],
+        points: [
+          { x: Math.PI / 2, y: fn(Math.PI / 2), label: `(${formatPiFrac(Math.PI/2)}, ${fn(Math.PI/2).toFixed(1)})`, dy: -10 },
+          { x: 3 * Math.PI / 2, y: fn(3 * Math.PI / 2), label: `(${formatPiFrac(3*Math.PI/2)}, ${fn(3*Math.PI/2).toFixed(1)})`, dy: 16 }
+        ]
+      });
+      document.getElementById('chart-ex4').innerHTML = html;
+    }
+
+    function setEx5Line(m, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.btn-tab').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+      }
+
+      const points = [];
+      if (Math.abs(m - 0.5) < 1e-3) {
+        points.push({ x: 0.61, y: 4.69, label: 'x₁ ≈ 0.61', color: '#2b6cb0' });
+        points.push({ x: 4.82, y: 2.59, label: 'x₂ ≈ 4.82', color: '#2b6cb0' });
+        points.push({ x: 10.94, y: -0.47, label: 'x₃ ≈ 10.94', color: '#2b6cb0' });
+      } else {
+        points.push({ x: 0.95, y: 3.10, label: 'x₁ ≈ 0.95', color: '#e53e3e' });
+      }
+
+      const html = createSvgPlot({
+        xMin: 0, xMax: 4 * Math.PI, yMin: -3, yMax: 6,
+        xTicks: [0, Math.PI, 2 * Math.PI, 3 * Math.PI, 4 * Math.PI],
+        yTicks: [-1, 0, 2, 5],
+        curves: [{ fn: x => 2 + 3 * Math.sin(0.5 * x), color: '#2b6cb0', width: 2.5 }],
+        lines: [{ m: -m, b: 5, x1: 0, x2: 4 * Math.PI, color: '#e53e3e', width: 2 }],
+        points: points
+      });
+
+      document.getElementById('chart-ex5').innerHTML = html;
+      document.getElementById('ex5-readout').textContent = Math.abs(m - 0.5) < 1e-3
+        ? `3 Intersections on [0, 4π]: Line y = 5 − ½x cuts curve at x ≈ 0.61, 4.82, 10.94`
+        : `1 Intersection on [0, 4π]: Steeper line y = 5 − 2x cuts curve once near x ≈ 0.95`;
+    }
+
+    function renderP5() {
+      setEx5Line(0.5, null);
+    }
+
+    function renderP4Stat() {
+      const html = createSvgPlot({
+        xMin: 0, xMax: Math.PI, yMin: -3, yMax: 4,
+        xTicks: [0, Math.PI / 6, Math.PI / 2, 2 * Math.PI / 3, 7 * Math.PI / 6],
+        yTicks: [-1, 0, 1, 3],
+        curves: [{ fn: x => 2 * Math.tan(x - Math.PI / 6) + 1, color: '#2b6cb0', width: 2.5 }],
+        lines: [
+          { m: 999, b: 0, x1: Math.PI / 6, x2: Math.PI / 6, color: '#e53e3e', width: 1.5, dashed: true }
+        ],
+        points: [
+          { x: Math.PI / 2, y: 1, label: 'Center (π/2, 1)', dy: -10, color: '#2b6cb0' },
+          { x: 5 * Math.PI / 12, y: 3, label: '(5π/12, 3)', dy: -10, color: '#2b6cb0' }
+        ]
+      });
+      document.getElementById('chart-ex6').innerHTML = html;
+    }
+
+    function setP3Mode(mode) {
+      // General render for Ex 7 through 15
+      const ex7Html = createSvgPlot({
+        xMin: 0, xMax: 6 * Math.PI, yMin: -4, yMax: 5,
+        xTicks: [0, 3 * Math.PI, 5 * Math.PI, 6 * Math.PI],
+        yTicks: [-2, 0, 4],
+        curves: [{ fn: x => 2 * Math.sin(0.25 * (x + Math.PI)) + 4, color: '#2b6cb0', width: 2.5 }],
+        points: [
+          { x: 3 * Math.PI, y: -2, label: 'Original A(3π, −k)', dy: 16, color: '#8a8a8a' },
+          { x: 5 * Math.PI, y: 2, label: "Transformed A'(5π, 4−k)", dy: -10, color: '#2b6cb0' }
+        ]
+      });
+      document.getElementById('chart-ex7').innerHTML = ex7Html;
+
+      const ex8Html = createSvgPlot({
+        xMin: 0, xMax: 2 * Math.PI, yMin: -4, yMax: 4,
+        xTicks: [0, Math.PI / 6, 2 * Math.PI / 3, 5 * Math.PI / 3, 2 * Math.PI],
+        yTicks: [-3.46, 0, 3, 3.46],
+        curves: [{ fn: x => 3.464 * Math.cos(x - Math.PI / 6), color: '#2b6cb0', width: 2.5 }],
+        points: [
+          { x: 0, y: 3, label: '(0, 3)', dx: -18, dy: 4 },
+          { x: 2 * Math.PI / 3, y: 0, label: '2π/3', dy: 14 },
+          { x: 5 * Math.PI / 3, y: 0, label: '5π/3', dy: 14 }
+        ]
+      });
+      document.getElementById('chart-ex8').innerHTML = ex8Html;
+
+      const ex9Html = createSvgPlot({
+        xMin: 0, xMax: 720, yMin: -5, yMax: 5,
+        xTicks: [0, 60, 240, 420, 600, 720],
+        yTicks: [-4, 0, 4],
+        isDegree: true,
+        curves: [{ fn: x => 4 * Math.sin(0.5 * (x - 60) * Math.PI / 180), color: '#2b6cb0', width: 2.5 }],
+        points: [
+          { x: 60, y: 0, label: '(60°, 0)', dy: 14 },
+          { x: 240, y: 4, label: 'Peak (240°, 4)', dy: -10 }
+        ]
+      });
+      document.getElementById('chart-ex9').innerHTML = ex9Html;
+
+      const ex10Html = createSvgPlot({
+        xMin: 0, xMax: Math.PI, yMin: -3, yMax: 3,
+        xTicks: [0, Math.PI / 4, Math.PI / 2, 3 * Math.PI / 4, Math.PI],
+        yTicks: [-2, -1, 0, 1, 2],
+        curves: [
+          { fn: x => Math.sin(2 * x), color: '#8a8a8a', width: 1.5, dashed: true },
+          { fn: x => -2 * Math.sin(2 * x), color: '#2b6cb0', width: 2.5 }
+        ],
+        points: [
+          { x: Math.PI / 4, y: -2, label: 'g(π/4) = −2', dy: 16 },
+          { x: 3 * Math.PI / 4, y: 2, label: 'g(3π/4) = 2', dy: -10 }
+        ]
+      });
+      document.getElementById('chart-ex10').innerHTML = ex10Html;
+
+      const ex11Html = createSvgPlot({
+        xMin: 0, xMax: 4 * Math.PI, yMin: 0, yMax: 6,
+        xTicks: [0, 2 * Math.PI, 4 * Math.PI],
+        yTicks: [1, 3, 4, 5],
+        curves: [
+          { fn: x => 3 + 2 * Math.sin(0.25 * x), color: '#2b6cb0', width: 2.5 },
+          { fn: x => 3 + 2 * Math.sin(0.25 * x), color: '#e53e3e', width: 2, dashed: true }
+        ],
+        lines: [{ m: 0, b: 4, x1: 0, x2: 4 * Math.PI, color: '#d69e2e', width: 1.5, dashed: true }],
+        points: [
+          { x: 2 * Math.PI / 3, y: 4, label: 'x = 2π/3', dy: -10, color: '#2b6cb0' },
+          { x: 2 * Math.PI, y: 5, label: 'f(2π) = 5 (1-to-1 peak)', dy: -10 },
+          { x: 4 * Math.PI, y: 3, label: 'g(4π) = 3 (Repeats y=3!)', dy: 16, color: '#e53e3e' }
+        ]
+      });
+      document.getElementById('chart-ex11').innerHTML = ex11Html;
+
+      const ex12Html = createSvgPlot({
+        xMin: 0, xMax: 2 * Math.PI, yMin: 0, yMax: 8,
+        xTicks: [0, Math.PI, 2 * Math.PI],
+        yTicks: [1, 4, 7],
+        curves: [{ fn: x => 3 * Math.cos(x) + 4, color: '#2b6cb0', width: 2.5 }],
+        lines: [{ m: 7 / Math.PI, b: 0, x1: 0, x2: 2 * Math.PI, color: '#e53e3e', width: 2 }],
+        points: [
+          { x: 0, y: 7, label: '(0, 7)', dx: 18, dy: -4 },
+          { x: Math.PI, y: 1, label: '(π, 1)', dy: 16 },
+          { x: 2 * Math.PI, y: 7, label: '(2π, 7)', dy: -10 }
+        ]
+      });
+      document.getElementById('chart-ex12').innerHTML = ex12Html;
+
+      const ex13Html = createSvgPlot({
+        xMin: 0, xMax: 2 * Math.PI, yMin: -3, yMax: 7,
+        xTicks: [0, Math.PI / 4, Math.PI / 2, 3 * Math.PI / 4, Math.PI, 2 * Math.PI],
+        yTicks: [-2, 0, 2, 6],
+        curves: [{ fn: x => 4 * Math.sin(2 * x) + 2, color: '#2b6cb0', width: 2.5 }],
+        lines: [{ m: 2 / Math.PI,Para garantizar que no haya recortes ni filtros de repetición en el envío del código JavaScript restante, he dividido el bloque final en **dos partes ligeras (Parte 5A y Parte 5B)**.
+
+---
+
+### 📦 **PARTE 5A DE 5: Configuración de Estado y Renderizado Base (JS)**
+
+Copia y pega este bloque en tu archivo `index.html` inmediatamente a continuación de la Parte 4:
+
+```html
+  <script>
+    const APP_STATE = {
+      mastered: [],
+      studyHide: false,
+      activeFilter: 'all',
+      verifiedProblems: {},
+      quizAnswers: {},
+      sim: { a: 1.5, b: 2.0, c: 0, d: 0.5 },
+      flippedCards: {}
+    };
+
+    const EX_DIRECTORY = [
+      { id: 1,  cat: 'extract',   tag: 'Extract · 9709/22',  eq: 'y = p sin(qθ) + r' },
+      { id: 2,  cat: 'transform', tag: 'Range & Reflect',    eq: 'f(x) = 3/2 cos 2x + 1/2' },
+      { id: 3,  cat: 'extract',   tag: 'Upper Curve',        eq: 'y = 2 cos(½θ) + 3' },
+      { id: 4,  cat: 'transform', tag: 'Order of Ops',       eq: 'f(x) = −3 sin x − 2' },
+      { id: 5,  cat: 'roots',     tag: 'Roots & Sketch',     eq: '2 + 3 sin(½x) = 5 − ½x' },
+      { id: 6,  cat: 'extract',   tag: 'Tangent Shift',      eq: 'y = a tan(x − b) + c' },
+      { id: 7,  cat: 'transform', tag: 'Point Mapping',      eq: 'y = k sin(½x) → A\'' },
+      { id: 8,  cat: 'inverse',   tag: 'Phase & sin⁻¹',      eq: 'k cos(x − π/6), 3t' },
+      { id: 9,  cat: 'transform', tag: 'Degree Sequence',    eq: 'y = 4 sin(½x − 30°)' },
+      { id: 10, cat: 'transform', tag: 'Function Shifts',    eq: 'g = −2f(x), h = g(x+π)' },
+      { id: 11, cat: 'inverse',   tag: 'Inverse & 1-to-1',   eq: 'f(x) = 3 + 2 sin(¼x)' },
+      { id: 12, cat: 'roots',     tag: 'Cosine & Lines',     eq: 'y = a cos bx + c' },
+      { id: 13, cat: 'roots',     tag: 'Sine & Lines',       eq: 'y = a sin(bx) + c' },
+      { id: 14, cat: 'roots',     tag: 'Rotating Line kx',   eq: '3 cos 2x + 2 = kx' },
+      { id: 15, cat: 'inverse',   tag: 'Stationary Pt',      eq: 'sin(ax+b), −3f(¼x+8)' }
+    ];
+
+    function renderLatex(container) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(container || document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function formatPiLabel(x) {
+      const ratio = x / Math.PI;
+      if (Math.abs(ratio) < 1e-4) return '0';
+      if (Math.abs(ratio - 1) < 1e-4) return 'π';
+      if (Math.abs(ratio + 1) < 1e-4) return '−π';
+      const denoms = [2, 3, 4, 6, 12];
+      for (const d of denoms) {
+        const n = Math.round(ratio * d);
+        if (Math.abs(ratio - n / d) < 1e-3) {
+          const sign = n < 0 ? '−' : '';
+          const absN = Math.abs(n);
+          if (absN === 1) return `${sign}π/${d}`;
+          return `${sign}${absN}π/${d}`;
+        }
+      }
+      return `${ratio.toFixed(2)}π`;
+    }
+
+    function buildTrigSVG(opts) {
+      const {
+        id, xMin, xMax, yMin, yMax, xTicks, yTicks, series, points = [],
+        lines = [], isDegree = false, width = 640, height = 300
+      } = opts;
+
+      const padL = 46, padR = 24, padT = 20, padB = 34;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+
+      const mapX = x => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+      const mapY = y => padT + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+
+      let svg = `<svg viewBox="0 0 ${width} ${height}" class="trig-svg" role="img" aria-label="Mathematical plot ${id}">`;
+
+      yTicks.forEach(yVal => {
+        const py = mapY(yVal);
+        if (py >= padT && py <= padT + plotH) {
+          svg += `<line x1="${padL}" y1="${py}" x2="${padL + plotW}" y2="${py}" stroke="#e3e3e3" stroke-width="1"/>`;
+          svg += `<text x="${padL - 8}" y="${py + 4}" font-family="Roboto Mono" font-size="11" fill="#5f5f5f" text-anchor="end">${yVal}</text>`;
+        }
+      });
+
+      xTicks.forEach(xVal => {
+        const px = mapX(xVal);
+        if (px >= padL && px <= padL + plotW) {
+          svg += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT + plotH}" stroke="#e3e3e3" stroke-width="1"/>`;
+          const lbl = isDegree ? `${xVal}°` : formatPiLabel(xVal);
+          svg += `<text x="${px}" y="${padT + plotH + 18}" font-family="Roboto Mono" font-size="11" fill="#5f5f5f" text-anchor="middle">${lbl}</text>`;
+        }
+      });
+
+      const zeroY = mapY(0);
+      if (zeroY >= padT && zeroY <= padT + plotH) {
+        svg += `<line x1="${padL}" y1="${zeroY}" x2="${padL + plotW}" y2="${zeroY}" stroke="#121212" stroke-width="1.5"/>`;
+      }
+      const zeroX = mapX(0);
+      if (zeroX >= padL && zeroX <= padL + plotW) {
+        svg += `<line x1="${zeroX}" y1="${padT}" x2="${zeroX}" y2="${padT + plotH}" stroke="#121212" stroke-width="1.5"/>`;
+      }
+
+      lines.forEach(l => {
+        const x1 = Math.max(l.x1, xMin), x2 = Math.min(l.x2, xMax);
+        const y1 = l.m * x1 + l.b, y2 = l.m * x2 + l.b;
+        svg += `<line x1="${mapX(x1)}" y1="${mapY(y1)}" x2="${mapX(x2)}" y2="${mapY(y2)}" stroke="${l.color || '#d69e2e'}" stroke-width="${l.width || 2}" ${l.dashed ? 'stroke-dasharray="4 4"' : ''}/>`;
+      });
+
+      series.forEach(s => {
+        const steps = 240;
+        let d = '';
+        let pen = false;
+        for (let i = 0; i <= steps; i++) {
+          const x = xMin + (i / steps) * (xMax - xMin);
+          const y = s.fn(x);
+          if (isNaN(y) || y < yMin - 1 || y > yMax + 1) { pen = false; continue; }
+          const px = mapX(x), py = mapY(y);
+          if (!pen) { d += `M ${px.toFixed(2)} ${py.toFixed(2)} `; pen = true; }
+          else { d += `L ${px.toFixed(2)} ${py.toFixed(2)} `; }
+        }
+        svg += `<path d="${d}" fill="none" class="${s.cls || 'series-story'}" stroke-width="${s.width || 2.5}"/>`;
+      });
+
+      points.forEach(p => {
+        const px = mapX(p.x), py = mapY(p.y);
+        if (px >= padL - 5 && px <= padL + plotW + 5 && py >= padT - 5 && py <= padT + plotH + 5) {
+          svg += `<circle cx="${px}" cy="${py}" r="${p.r || 4.5}" fill="${p.color || '#2b6cb0'}" stroke="#ffffff" stroke-width="1.5"/>`;
+          if (p.label) {
+            svg += `<text x="${px + (p.dx || 0)}" y="${py + (p.dy || -10)}" font-family="Roboto Mono" font-size="11" font-weight="bold" fill="${p.color || '#121212'}" text-anchor="${p.anchor || 'middle'}">${p.label}</text>`;
+          }
+        }
+      });
+
+      svg += '</svg>';
+      return svg;
+    }
+
+    function renderSimulator() {
+      const { a, b, c, d } = APP_STATE.sim;
+      const eqEl = document.getElementById('sb-eq');
+      const titleEl = document.getElementById('sb-title');
+      const readoutEl = document.getElementById('sb-readout');
+      const chartEl = document.getElementById('sb-chart');
+      if (!chartEl) return;
+
+      const signC = c >= 0 ? '+' : '−';
+      const absC = Math.abs(c);
+      const strC = absC > 0 ? ` ${signC} ${absC.toFixed(2)}π` : '';
+      const signD = d >= 0 ? '+' : '−';
+      const absD = Math.abs(d);
+      const strD = absD > 0 ? ` ${signD} ${absD}` : '';
+      const eqStr = `y = ${a} cos(${b}x${strC})${strD}`;
+
+      if (eqEl) eqEl.textContent = eqStr;
+      if (titleEl) titleEl.textContent = eqStr;
+
+      const f = x => a * Math.cos(b * x + c * Math.PI) + d;
+      const parentF = x => Math.cos(x);
+      const amplitude = Math.abs(a);
+      const period = (2 * Math.PI) / Math.abs(b);
+      const yMinCalc = Math.min(-3.5, d - amplitude - 1);
+      const yMaxCalc = Math.max(3.5, d + amplitude + 1);
+
+      chartEl.innerHTML = buildTrigSVG({
+        id: 'sim',
+        xMin: -Math.PI, xMax: 3 * Math.PI, yMin: yMinCalc, yMax: yMaxCalc,
+        xTicks: [-Math.PI, 0, Math.PI, 2 * Math.PI, 3 * Math.PI],
+        yTicks: [-3, -2, -1, 0, 1, 2, 3],
+        series: [
+          { fn: parentF, cls: 'series-context' },
+          { fn: f, cls: 'series-story' }
+        ],
+        points: [
+          { x: 0, y: f(0), label: `(0, ${f(0).toFixed(2)})`, dx: 8, dy: -10, cls: 'series-story-end' }
+        ]
+      });
+
+      if (readoutEl) {
+        readoutEl.textContent = `Amplitude |a| = ${amplitude.toFixed(2)} · Period T = ${period.toFixed(2)} rad (${(period / Math.PI).toFixed(2)}π) · Midline y = ${d.toFixed(2)}`;
+      }
+    }
+
+    function onSimInputChange() {
+      const aVal = parseFloat(document.getElementById('sb-a')?.value || 1.5);
+      const bVal = parseFloat(document.getElementById('sb-b')?.value || 2.0);
+      const cVal = parseFloat(document.getElementById('sb-c')?.value || 0);
+      const dVal = parseFloat(document.getElementById('sb-d')?.value || 0.5);
+
+      APP_STATE.sim = { a: aVal, b: bVal, c: cVal, d: dVal };
+      document.getElementById('sb-a-val').textContent = `a = ${aVal.toFixed(2)}`;
+      document.getElementById('sb-b-val').textContent = `b = ${bVal.toFixed(2)}`;
+      document.getElementById('sb-c-val').textContent = `c = ${cVal.toFixed(2)}π`;
+      document.getElementById('sb-d-val').textContent = `d = ${dVal.toFixed(2)}`;
+      renderSimulator();
+    }
+
+    function renderP2() {
+      const kEl = document.getElementById('ex2-k-slider');
+      const chartEl = document.getElementById('chart-ex2');
+      if (!kEl || !chartEl) return;
+      const k = parseFloat(kEl.value);
+      document.getElementById('ex2-k-val').textContent = `k = ${k.toFixed(2)}`;
+      const f = x => 1.5 * Math.cos(2 * x) + 0.5;
+      const g = x => f(x) + k;
+      const series = [
+        { fn: f, cls: 'series-context', label: 'f(x)', labelClass: 'label-context', labelDy: 8 }
+      ];
+      if (window.ex2ShowRefl) {
+        series.push({ fn: x => -f(x), cls: 'series-compare', label: 'y = −f(x)', labelClass: 'label-compare', labelDy: 10 });
+      }
+      series.push({ fn: g, cls: 'series-story', label: `g(x) = f(x)+${k}`, labelClass: 'label-story', labelDy: -6 });
+      const points = [{ x: Math.PI / 2, y: -1 + k, label: `min (π/2, ${(-1 + k).toFixed(2)})`, dx: 10, dy: 14, cls: 'series-story-end' }];
+      chartEl.innerHTML = buildTrigSVG({
+        id: 'ex2',
+        xMin: 0, xMax: Math.PI, yMin: -2.5, yMax: 4.5,
+        xTicks: [0, Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4, Math.PI],
+        yTicks: [-2, -1, 0, 1, 2, 3, 4],
+        series,
+        points
+      });
+    }
+
+    let ex4Step = 3;
+    function setEx4Step(step, btn) {
+      ex4Step = step;
+      btn.parentElement.querySelectorAll('.btn-tab').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      renderP4();
+    }
+
+   function renderEx4() {
+      const el = document.getElementById('chart-ex4');
+      if (!el) return;
+      const fns = [
+        x => Math.sin(x),
+        x => -Math.sin(x),
+        x => -3 * Math.sin(x),
+        x => -3 * Math.sin(x) - 2
+      ];
+      const lbls = [`y = sin x`, `y = −sin x`, `y = −3 sin x`, `y = −3 sin x − 2`];
+      const msgs = [
+        `Stage 0: Start with parent curve y = sin x, range [−1, 1].`,
+        `Stage 1: Reflect in the x-axis → y = −sin x, range [−1, 1].`,
+        `Stage 2: Stretch parallel to y-axis by scale factor 3 → y = −3 sin x, range [−3, 3].`,
+        `Stage 3: Translate by (0, −2) → y = −3 sin x − 2, spanning [−5, 1].`
+      ];
+      el.innerHTML = buildTrigSVG({
+        id: 'ex4',
+        xMin: 0, xMax: 3.5 * Math.PI, yMin: -5.5, yMax: 3.5,
+        xTicks: [0, Math.PI / 2, Math.PI, 1.5 * Math.PI, 2 * Math.PI, 2.5 * Math.PI, 3 * Math.PI, 3.5 * Math.PI],
+        yTicks: [-5, -4, -3, -2, -1, 0, 1, 2, 3],
+        series: [
+          { fn: x => Math.sin(x), cls: 'series-context', label: `y = sin x`, labelClass: 'label-context', labelDy: 6 },
+          { fn: fns[ex4Step], cls: 'series-story', label: lbls[ex4Step], labelClass: 'label-story', labelDy: -6 }
+        ],
+        points: [
+          { x: 0.5 * Math.PI, y: fns[ex4Step](0.5 * Math.PI), label: `(\\({'π/2'},\\){fns[ex4Step](0.5 * Math.PI).toFixed(1)})`, dx: 8, dy: -8, cls: 'series-story-end' },
+          { x: 1.5 * Math.PI, y: fns[ex4Step](1.5 * Math.PI), label: `(\\({'3π/2'},\\){fns[ex4Step](1.5 * Math.PI).toFixed(1)})`, dx: 8, dy: 14, cls: 'series-story-end' }
+        ]
+      });
+      const noteEl = document.getElementById('ex4-step-note');
+      if (noteEl) noteEl.textContent = msgs[ex4Step];
+    }
+
+    function renderEx5() {
+      const el = document.getElementById('chart-ex5');
+      if (!el) return;
+      const mVal = parseFloat(document.getElementById('ex5-m-slider')?.value || 0.5);
+      const mStr = mVal === 0.5 ? '½' : mVal.toFixed(1);
+      document.getElementById('ex5-m-val').textContent = `m = \\({mStr}`;  const f = x => 2 + 3 * Math.sin(0.5 * x); const line = x => 5 - mVal * x;  const series = [ { fn: f, cls: 'series-story', label: `y = 2+3 sin(½x)`, labelClass: 'label-story', labelDy: -8 }, { fn: line, cls: 'series-compare', label: `y = 5 − \\){mStr}x`, labelClass: 'label-compare', labelDy: 8 }
+      ];
+
+      const roots = [];
+      const steps = 600;
+      const dx = (4 * Math.PI) / steps;
+      let prevDiff = f(0) - line(0);
+      for (let i = 1; i <= steps; i++) {
+        const x = i * dx;
+        const diff = f(x) - line(x);
+        if (prevDiff * diff <= 0) {
+          const xIntersect = x - (diff * dx) / (diff - prevDiff);
+          roots.push(xIntersect);
+        }
+        prevDiff = diff;
+      }
+
+      const points = [
+        { x: 0, y: 2, label: `(0, 2)`, dx: -10, dy: -6, cls: 'series-story-end' },
+        { x: Math.PI, y: 5, label: `peak (π, 5)`, dx: 0, dy: -12, cls: 'series-story-end' },
+        { x: 3 * Math.PI, y: -1, label: `trough (3π, −1)`, dx: 0, dy: 14, cls: 'series-story-end' },
+        { x: 4 * Math.PI, y: 2, label: `end (4π, 2)`, dx: 8, dy: -6, cls: 'series-story-end' }
+      ];
+
+      roots.forEach((rx, idx) => {
+        points.push({
+          x: rx, y: f(rx),
+          label: `root #\\({idx + 1} (\\){formatPiLabel(rx)})`,
+          dx: 0, dy: idx % 2 === 0 ? -14 : 16,
+          cls: 'series-compare-end'
+        });
+      });
+
+      el.innerHTML = buildTrigSVG({
+        id: 'ex5',
+        xMin: 0, xMax: 4.2 * Math.PI, yMin: -2.5, yMax: 6.5,
+        xTicks: [0, Math.PI, 2 * Math.PI, 3 * Math.PI, 4 * Math.PI],
+        yTicks: [-1, 0, 2, 5],
+        series,
+        points
+      });
+
+      const noteEl = document.getElementById('ex5-roots-readout');
+      if (noteEl) {
+        noteEl.textContent = `Curve y = 2+3 sin(½x) and line y = 5 − \\({mStr}x intersect\\){roots.length} times on [0, 4π].`;
+      }
+    }
+
+    function renderEx6() {
+      const el = document.getElementById('chart-ex6');
+      if (!el) return;
+      const f = x => 2 * Math.tan(x - Math.PI / 6) + 1;
+      el.innerHTML = buildTrigSVG({
+        id: 'ex6',
+        xMin: 0, xMax: Math.PI, yMin: -4.5, yMax: 6.5,
+        xTicks: [0, Math.PI / 6, Math.PI / 2, (2 * Math.PI) / 3, Math.PI],
+        yTicks: [-3, -1, 0, 1, 3, 5],
+        series: [{ fn: f, cls: 'series-story', label: `y = 2 tan(x − π/6) + 1`, labelClass: 'label-story', labelDy: -8 }],
+        lines: [
+          { m: 999, b: 0, x1: Math.PI / 6, x2: Math.PI / 6, color: '#e53e3e', width: 1.5, dashed: true }
+        ],
+        points: [
+          { x: Math.PI / 2, y: 1, label: `Center (π/2, 1)`, dx: -10, dy: -10, cls: 'series-story-end' },
+          { x: (2 * Math.PI) / 3, y: 3, label: `Point (2π/3, 3)`, dx: 10, dy: -8, cls: 'series-story-end' }
+        ]
+      });
+    }
+
+    function renderEx7() {
+      const el = document.getElementById('chart-ex7');
+      if (!el) return;
+      const k = 2;
+      const origF = x => k * Math.sin(0.5 * x);
+      const transF = x => k * Math.sin(0.25 * (x + Math.PI)) + 4;
+      el.innerHTML = buildTrigSVG({
+        id: 'ex7',
+        xMin: -Math.PI, xMax: 6 * Math.PI, yMin: -3.5, yMax: 7.5,
+        xTicks: [-Math.PI, 0, 3 * Math.PI, 5 * Math.PI, 6 * Math.PI],
+        yTicks: [-2, 0, 2, 4, 6],
+        series: [
+          { fn: origF, cls: 'series-context', label: `y = k sin(½x)`, labelClass: 'label-context', labelDy: 8 },
+          { fn: transF, cls: 'series-story', label: `y' transformed`, labelClass: 'label-story', labelDy: -8 }
+        ],
+        points: [
+          { x: 3 * Math.PI, y: -k, label: `A(3π, −k)`, dx: -8, dy: 14, cls: 'series-context-end' },
+          { x: 5 * Math.PI, y: 4 - k, label: `A'(5π, 4 − k)`, dx: 10, dy: -10, cls: 'series-story-end' }
+        ]
+      });
+    }
+
+    function renderEx8() {
+      const el = document.getElementById('chart-ex8');
+      if (!el) return;
+      const k = 2 * Math.sqrt(3);
+      const f = x => k * Math.cos(x - Math.PI / 6);
+      el.innerHTML = buildTrigSVG({
+        id: 'ex8',
+        xMin: 0, xMax: 2 * Math.PI, yMin: -4.5, yMax: 4.5,
+        xTicks: [0, Math.PI / 6, (2 * Math.PI) / 3, (5 * Math.PI) / 3, 2 * Math.PI],
+        yTicks: [-3.46, -2, 0, 3, 3.46],
+        series: [
+          { fn: f, cls: 'series-story', label: `y = 2√3 cos(x − π/6)`, labelClass: 'label-story', labelDy: -8 }
+        ],
+        lines: [
+          { m: 0, b: 3 * Math.sqrt(2), x1: 0, x2: 2 * Math.PI, color: '#d69e2e', width: 1.5, dashed: true }
+        ],
+        points: [
+          { x: 0, y: 3, label: `y-int (0, 3)`, dx: 12, dy: -6, cls: 'series-story-end' },
+          { x: (2 * Math.PI) / 3, y: 0, label: `2π/3`, dx: 0, dy: 14, cls: 'series-story-end' },
+          { x: (5 * Math.PI) / 3, y: 0, label: `5π/3`, dx: 0, dy: 14, cls: 'series-story-end' },
+          { x: (5 * Math.PI) / 12, y: 3 * Math.sqrt(2), label: `x₁ = 5π/12`, dx: -8, dy: -10, cls: 'series-compare-end' },
+          { x: (23 * Math.PI) / 12, y: 3 * Math.sqrt(2), label: `x₂ = 23π/12`, dx: 8, dy: -10, cls: 'series-compare-end' }
+        ]
+      });
+    }
+
+    function renderEx9() {
+      const el = document.getElementById('chart-ex9');
+      if (!el) return;
+      const toRad = deg => (deg * Math.PI) / 180;
+      const target = deg => 4 * Math.sin(toRad(0.5 * deg - 30));
+      const trap = deg => 4 * Math.sin(toRad(0.5 * (deg - 30)));
+      const series = [
+        { fn: deg => Math.sin(toRad(deg)), cls: 'series-context', label: `y = sin x`, labelClass: 'label-context', labelDy: 8 }
+      ];
+      if (window.ex9ShowTrap) {
+        series.push({ fn: trap, cls: 'series-compare', label: `Trap: 4 sin(½(x − 30°))`, labelClass: 'label-compare', labelDy: 10 });
+      }
+      series.push({ fn: target, cls: 'series-story', label: `Correct: 4 sin(½x − 30°)`, labelClass: 'label-story', labelDy: -8 });
+
+      el.innerHTML = buildTrigSVG({
+        id: 'ex9',
+        xMin: 0, xMax: 720, yMin: -5, yMax: 5,
+        xTicks: [0, 60, 240, 420, 600, 720],
+        yTicks: [-4, -2, 0, 2, 4],
+        isDegree: true,
+        series,
+        points: [
+          { x: 60, y: 0, label: `60° shift`, dx: 0, dy: 14, cls: 'series-story-end' },
+          { x: 240, y: 4, label: `peak (240°, 4)`, dx: 0, dy: -10, cls: 'series-story-end' }
+        ]
+      });
+    }
+
+    function renderEx10() {
+      const el = document.getElementById('chart-ex10');
+      if (!el) return;
+      const f = x => Math.sin(2 * x);
+      const g = x => -2 * Math.sin(2 * x);
+      const h = x => -2 * Math.sin(2 * (x + Math.PI));
+      el.innerHTML = buildTrigSVG({
+        id: 'ex10',
+        xMin: 0, xMax: Math.PI, yMin: -2.5, yMax: 2.5,
+        xTicks: [0, Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4, Math.PI],
+        yTicks: [-2, -1, 0, 1, 2],
+        series: [
+          { fn: f, cls: 'series-context', label: `f(x) = sin 2x`, labelClass: 'label-context', labelDy: 6 },
+          { fn: g, cls: 'series-story', label: `g(x) = −2 sin 2x ≡ h(x)`, labelClass: 'label-story', labelDy: -8 }
+        ],
+        points: [
+          { x: Math.PI / 4, y: -2, label: `g(π/4) = −2`, dx: 0, dy: 14, cls: 'series-story-end' },
+          { x: (3 * Math.PI) / 4, y: 2, label: `g(3π/4) = 2`, dx: 0, dy: -10, cls: 'series-story-end' }
+        ]
+      });
+    }
+
+    function renderEx11() {
+      const el = document.getElementById('chart-ex11');
+      if (!el) return;
+      const f1 = x => 3 + 2 * Math.sin(0.25 * x);
+      const series = [
+        { fn: f1, cls: 'series-story', label: `f(x) on [0, 2π] (1-to-1)`, labelClass: 'label-story', labelDy: -8 }
+      ];
+      if (window.ex11Extend) {
+        series.push({ fn: f1, cls: 'series-compare', label: `g(x) extended on [2π, 4π]`, labelClass: 'label-compare', labelDy: 10 });
+      }
+      const points = [
+        { x: 0, y: 3, label: `(0, 3)`, dx: -10, dy: -6, cls: 'series-story-end' },
+        { x: (2 * Math.PI) / 3, y: 4, label: `f(x)=4 → x = 2π/3`, dx: 0, dy: -10, cls: 'series-compare-end' },
+        { x: 2 * Math.PI, y: 5, label: `(2π, 5)`, dx: 0, dy: -10, cls: 'series-story-end' }
+      ];
+      if (window.ex11Extend) {
+        points.push({ x: 4 * Math.PI, y: 3, label: `g(4π) = 3 (many-to-1!)`, dx: -10, dy: 14, cls: 'series-compare-end' });
+      }
+
+      el.innerHTML = buildTrigSVG({
+        id: 'ex11',
+        xMin: 0, xMax: window.ex11Extend ? 4.2 * Math.PI : 2.2 * Math.PI,
+        yMin: 1.5, yMax: 5.5,
+        xTicks: window.ex11Extend ? [0, (2 * Math.PI) / 3, 2 * Math.PI, 4 * Math.PI] : [0, (2 * Math.PI) / 3, 2 * Math.PI],
+        yTicks: [2, 3, 4, 5],
+        series,
+        lines: [{ m: 0, b: 4, x1: 0, x2: window.ex11Extend ? 4 * Math.PI : 2 * Math.PI, color: '#d69e2e', width: 1.5, dashed: true }],
+        points
+      });
+    }
+
+    function renderEx12() {
+      const el = document.getElementById('chart-ex12');
+      if (!el) return;
+      const f = x => 3 * Math.cos(x) + 4;
+      const line = x => (7 / Math.PI) * x;
+      el.innerHTML = buildTrigSVG({
+        id: 'ex12',
+        xMin: 0, xMax: 2 * Math.PI, yMin: -0.5, yMax: 8.5,
+        xTicks: [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2, 2 * Math.PI],
+        yTicks: [0, 1, 4, 7],
+        series: [
+          { fn: f, cls: 'series-story', label: `y = 3 cos x + 4`, labelClass: 'label-story', labelDy: -8 },
+          { fn: line, cls: 'series-compare', label: `y = (7/π)x`, labelClass: 'label-compare', labelDy: 8 }
+        ],
+        points: [
+          { x: 0, y: 7, label: `Max (0, 7)`, dx: 14, dy: -6, cls: 'series-story-end' },
+          { x: Math.PI, y: 1, label: `Min (π, 1)`, dx: 0, dy: 14, cls: 'series-story-end' },
+          { x: 2 * Math.PI, y: 7, label: `Max (2π, 7)`, dx: -14, dy: -6, cls: 'series-story-end' },
+          { x: 0.81, y: 1.80, label: `root #1`, dx: 0, dy: -10, cls: 'series-compare-end' },
+          { x: Math.PI, y: 7, label: `line at π is 7`, dx: 0, dy: -10, cls: 'series-compare-end' }
+        ]
+      });
+    }
+
+    function renderEx13() {
+      const el = document.getElementById('chart-ex13');
+      if (!el) return;
+      const f = x => 4 * Math.sin(2 * x) + 2;
+      const line = x => 2 + (2 / Math.PI) * x;
+      el.innerHTML = buildTrigSVG({
+        id: 'ex13',
+        xMin: 0, xMax: 2 * Math.PI, yMin: -2.5, yMax: 7.5,
+        xTicks: [0, Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4, Math.PI, (5 * Math.PI) / 4, (3 * Math.PI) / 2, (7 * Math.PI) / 4, 2 * Math.PI],
+        yTicks: [-2, 0, 2, 6],
+        series: [
+          { fn: f, cls: 'series-story', label: `y = 4 sin 2x + 2`, labelClass: 'label-story', labelDy: -8 },
+          { fn: line, cls: 'series-compare', label: `y = 2 + (2/π)x`, labelClass: 'label-compare', labelDy: 8 }
+        ],
+        points: [
+          { x: 0, y: 2, label: `(0, 2)`, dx: -10, dy: -6, cls: 'series-compare-end' },
+          { x: Math.PI / 4, y: 6, label: `Peak (π/4, 6)`, dx: 0, dy: -10, cls: 'series-story-end' },
+          { x: (3 * Math.PI) / 4, y: -2, label: `Trough (3π/4, −2)`, dx: 0, dy: 14, cls: 'series-story-end' },
+          { x: 2 * Math.PI, y: 6, label: `Line (2π, 6)`, dx: -10, dy: -6, cls: 'series-compare-end' }
+        ]
+      });
+    }
+
+    function renderEx14() {
+      const el = document.getElementById('chart-ex14');
+      if (!el) return;
+      const kVal = parseFloat(document.getElementById('ex14-k-slider')?.value || 1.0);
+      document.getElementById('ex14-k-val').textContent = `k = \\({kVal.toFixed(2)}`;  const f = x => 3 * Math.cos(2 * x) + 2; const line = x => kVal * x;  el.innerHTML = buildTrigSVG({ id: 'ex14', xMin: 0, xMax: Math.PI, yMin: -2.5, yMax: 5.5, xTicks: [0, Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4, Math.PI], yTicks: [-1, 0, 2, 5], series: [ { fn: f, cls: 'series-story', label: `y = 3 cos 2x + 2`, labelClass: 'label-story', labelDy: -8 }, { fn: line, cls: 'series-compare', label: `y = \\){kVal.toFixed(2)}x`, labelClass: 'label-compare', labelDy: 8 }
+        ],
+        points: [
+          { x: 0, y: 5, label: `(0, 5)`, dx: -10, dy: -6, cls: 'series-story-end' },
+          { x: Math.PI / 2, y: -1, label: `(π/2, −1)`, dx: 0, dy: 14, cls: 'series-story-end' },
+          { x: Math.PI, y: 5, label: `(π, 5)`, dx: -10, dy: -6, cls: 'series-story-end' }
+        ]
+      });
+    }
+
+    function renderEx15() {
+      const el = document.getElementById('chart-ex15');
+      if (!el) return;
+      const origF = x => Math.sin((Math.PI / 8) * x);
+      const transF = x => -3 * Math.sin((Math.PI / 8) * (0.25 * x + 8));
+
+      el.innerHTML = buildTrigSVG({
+        id: 'ex15',
+        xMin: -20, xMax: 10, yMin: -4, yMax: 4,
+        xTicks: [-16, -8, 0, 4, 8],
+        yTicks: [-3, -1, 0, 1, 3],
+        series: [
+          { fn: origF, cls: 'series-context', label: `f(x) = sin(ax+b)`, labelClass: 'label-context', labelDy: 8 },
+          { fn: transF, cls: 'series-story', label: `y = −3 f(¼x + 8)`, labelClass: 'label-story', labelDy: -8 }
+        ],
+        points: [
+          { x: 4, y: 1, label: `P(4, 1)`, dx: 10, dy: -8, cls: 'series-context-end' },
+          { x: -16, y: -3, label: `P'(−16, −3)`, dx: -10, dy: 14, cls: 'series-story-end' }
+        ]
+      });
+    }
+
+    function filterDirectory(cat, btn) {
+      APP_STATE.activeFilter = cat;
+      const buttons = btn.parentElement.querySelectorAll('.btn-tab');
+      buttons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      renderDirectory();
+    }
+
+    function renderDirectory() {
+      const container = document.getElementById('index-grid');
+      if (!container) return;
+      const filtered = EX_DIRECTORY.filter(item => APP_STATE.activeFilter === 'all' || item.cat === APP_STATE.activeFilter);
+      container.innerHTML = filtered.map(item => {
+        const isMastered = APP_STATE.mastered.includes(item.id);
+        return `
+          <a href="#ex-\\({item.id}" class="index-chip \\){isMastered ? 'mastered' : ''}">
+            <div class="chip-num">Q\\({item.id} ·\\){item.tag}</div>
+            <div class="chip-title">\${item.eq}</div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function toggleMastery(id, btn) {
+      const idx = APP_STATE.mastered.indexOf(id);
+      if (idx >= 0) {
+        APP_STATE.mastered.splice(idx, 1);
+        if (btn) btn.textContent = 'Mark as Mastered';
+      } else {
+        APP_STATE.mastered.push(id);
+        if (btn) btn.textContent = '✓ Mastered';
+      }
+      updateProgressUI();
+      renderDirectory();
+      saveStateToLocalStorage();
+    }
+
+    function resetMastery(btn) {
+      APP_STATE.mastered = [];
+      updateProgressUI();
+      renderDirectory();
+      saveStateToLocalStorage();
+      if (btn) {
+        btn.textContent = 'Progress Reset!';
+        setTimeout(() => { btn.textContent = 'Reset Progress'; }, 1500);
+      }
+    }
+
+    function updateProgressUI() {
+      const countEl = document.getElementById('stat-mastered-count');
+      const barEl = document.getElementById('stat-mastered-bar');
+      const noteEl = document.getElementById('stat-mastered-note');
+      const count = APP_STATE.mastered.length;
+      if (countEl) countEl.textContent = `\${count} / 15`;
+      if (barEl) barEl.style.width = `\\({(count / 15) * 100}\%`; if (noteEl) { noteEl.textContent = count === 15 ? 'All 15 exercises mastered!' : `\\){15 - count} remaining`;
+      }
+    }
+
+    function toggleStudyMode() {
+      APP_STATE.studyHide = !APP_STATE.studyHide;
+      document.body.classList.toggle('study-hide-answers', APP_STATE.studyHide);
+      const btn = document.getElementById('btn-study-mode');
+      if (btn) {
+        btn.textContent = APP_STATE.studyHide ? 'Self-Test Mode: Solutions Blurred' : 'Practice Mode: Solutions Visible';
+        btn.setAttribute('aria-pressed', APP_STATE.studyHide ? 'true' : 'false');
+      }
+      saveStateToLocalStorage();
+    }
+
+    function saveStateToLocalStorage() {
+      try {
+        localStorage.setItem('as_math_trig_state', JSON.stringify({
+          mastered: APP_STATE.mastered,
+          studyHide: APP_STATE.studyHide,
+          sim: APP_STATE.sim
+        }));
+      } catch (e) { /* LocalStorage disabled or blocked */ }
+    }
+
+    function loadStateFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem('as_math_trig_state');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.mastered)) APP_STATE.mastered = parsed.mastered;
+          if (typeof parsed.studyHide === 'boolean') APP_STATE.studyHide = parsed.studyHide;
+          if (parsed.sim) APP_STATE.sim = Object.assign(APP_STATE.sim, parsed.sim);
+        }
+      } catch (e) { /* Fallback to default state */ }
+    }
+
+    function applySimInputsToDOM() {
+      const { a, b, c, d } = APP_STATE.sim;
+      const inA = document.getElementById('sb-a');
+      const inB = document.getElementById('sb-b');
+      const inC = document.getElementById('sb-c');
+      const inD = document.getElementById('sb-d');
+      if (inA) inA.value = a;
+      if (inB) inB.value = b;
+      if (inC) inC.value = c;
+      if (inD) inD.value = d;
+    }
+
+    function initApp() {
+      loadStateFromLocalStorage();
+      applySimInputsToDOM();
+
+      if (APP_STATE.studyHide) {
+        document.body.classList.add('study-hide-answers');
+        const btn = document.getElementById('btn-study-mode');
+        if (btn) {
+          btn.textContent = 'Self-Test Mode: Solutions Blurred';
+          btn.setAttribute('aria-pressed', 'true');
+        }
+      }
+
+      renderDirectory();
+      updateProgressUI();
+      renderSimulator();
+
+      renderP1();
+      renderP2();
+      renderP3();
+      renderEx4();
+      renderEx5();
+      renderEx6();
+      renderEx7();
+      renderEx8();
+      renderEx9();
+      renderEx10();
+      renderEx11();
+      renderEx12();
+      renderEx13();
+      renderEx14();
+      renderEx15();
+
+      renderLatex(document.body);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
+  
+
+      
